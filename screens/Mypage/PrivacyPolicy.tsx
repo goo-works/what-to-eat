@@ -1,6 +1,6 @@
 import { Header } from '@/components/Header/Header';
 import { Title } from '@/components/Title/Title';
-import styles from '@/pages/Mypage/PrivacyPolicy.module.css';
+import styles from '@/screens/Mypage/PrivacyPolicy.module.css';
 import { useScreen } from '@/contexts/ScreenContext';
 import { Icon } from '@/components/Icon';
 

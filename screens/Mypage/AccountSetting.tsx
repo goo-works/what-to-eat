@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Header } from '@/components/Header/Header';
 import { Title } from '@/components/Title/Title';
-import styles from '@/pages/Mypage/AccountSetting.module.css'; 
+import styles from '@/screens/Mypage/AccountSetting.module.css'; 
 import MailCard from '@/components/MailCard/MailCard';
 import SectionTitle from '@/components/SectionTitle/SectionTitle';
 import type { menuType } from '@/components/MenuList/MenuList'
@@ -14,7 +14,7 @@ import DeleteAccountModal from '@/components/DeleteAccountModal/DeleteAccountMod
 export default function AccountSetting() {
   const { setScreen } = useScreen();
   const { isAuthenticated, user, logout, setIsAuthModalOpen } = useAuth();
-  const [isOpen, setIsOpen] = useState<boolea>(false)
+  const [isOpen, setIsOpen] = useState<boolean>(false)
 
 
   const MenuMap: menuType[] = [

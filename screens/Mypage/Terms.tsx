@@ -1,6 +1,6 @@
 import { Header } from '@/components/Header/Header';
 import { Title } from '@/components/Title/Title';
-import styles from '@/pages/Mypage/Terms.module.css';
+import styles from '@/screens/Mypage/Terms.module.css';
 import { useScreen } from '@/contexts/ScreenContext';
 
 export default function Terms() {

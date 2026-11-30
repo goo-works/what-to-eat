@@ -5,13 +5,11 @@ import { useSearchFilters } from '@/contexts/SearchFilterContext';
 import { useShops } from '@/contexts/ShopsContext';
 import { BottomNavBar } from "@/components/BottomNavBar/BottomNavBar";
 import { Header } from '@/components/Header/Header';
-import styles from '@/pages/History/History.module.css'; 
-import ResultDetailModal from '@/pages/Result/ResultDetail';
+import styles from '@/screens/History/History.module.css'; 
+import ResultDetailModal from '@/screens/Result/ResultDetail';
 import { Title } from "@/components/Title/Title";
 import { Card } from '@/components/Card/Card';
 import type { Shop } from '@/types';
-
-
 
 export default function History() {
 

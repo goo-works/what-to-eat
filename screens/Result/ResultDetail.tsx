@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import styles from '@/pages/Result/ResultDetail.module.css';
+import styles from '@/screens/Result/ResultDetail.module.css';
 
 import type { Shop } from "@/types";
 import { Icon } from '@/components/Icon';

@@ -4,14 +4,14 @@ import type { Shop } from '@/types/index';
 import { useShops } from '@/contexts/ShopsContext';
 import { useScreen } from '@/contexts/ScreenContext';
 import Loading from '@/components/Loading/Loading';
-import Front from '@/pages/Front/Front';
-import Swipe from '@/pages/Swipe/Swipe';
-import Result from '@/pages/Result/Result';
-import History from '@/pages/History/History';
-import Mypage from '@/pages/Mypage/Mypage';
-import AccountSetting from '@/pages/Mypage/AccountSetting';
-import Terms from '@/pages/Mypage/Terms';
-import PrivacyPolicy from '@/pages/Mypage/PrivacyPolicy';
+import Front from '@/screens/Front/Front';
+import Swipe from '@/screens/Swipe/Swipe';
+import Result from '@/screens/Result/Result';
+import History from '@/screens/History/History';
+import Mypage from '@/screens/Mypage/Mypage';
+import AccountSetting from '@/screens/Mypage/AccountSetting';
+import Terms from '@/screens/Mypage/Terms';
+import PrivacyPolicy from '@/screens/Mypage/PrivacyPolicy';
 import '@/app/globals.css'
 
 export default function App() {

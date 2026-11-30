@@ -9,7 +9,7 @@ import { Header } from '@/components/Header/Header';
 import { Category } from '@/components/Category/Category';
 import { BottomNavBar } from '@/components/BottomNavBar/BottomNavBar';
 import { saveLikedShop } from '@/utils/swipeStorage'
-import styles from '@/pages/Swipe/Swipe.module.css'; 
+import styles from '@/screens/Swipe/Swipe.module.css'; 
 import ProgressBarCount from '@/components/ProgressBarCount/ProgressBarCount';
 import { useUI } from '@/contexts/UIContext';
 import { Tooltip } from '@/components/Tooltip/Tooltip';

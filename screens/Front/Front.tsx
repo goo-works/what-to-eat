@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Button } from '@/components/Button';
 import { Logo } from '@/components/Logo';
-import styles from '@/pages/Front/Front.module.css';
+import styles from '@/screens/Front/Front.module.css';
 
 type FrontProps = {
   onStart: () => void

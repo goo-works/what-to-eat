@@ -2,7 +2,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useScreen } from '@/contexts/ScreenContext';
 import { Header } from '@/components/Header/Header'; 
 import { BottomNavBar } from '@/components/BottomNavBar/BottomNavBar';
-import styles from '@/pages/Mypage/Mypage.module.css';
+import styles from '@/screens/Mypage/Mypage.module.css';
 import { Icon } from '@/components/Icon';
 import { Title } from '@/components/Title/Title';
 import type { menuType } from '@/components/MenuList/MenuList'
