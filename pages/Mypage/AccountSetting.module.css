@@ -1,0 +1,25 @@
+.root {
+  background: var(--color-white);
+  height: 100%;
+}
+.accountCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--color-primary);
+  border-radius: 20px;
+  aspect-ratio: 300 / 100;
+  padding: 28px 24px;
+  overflow: hidden;
+  color: var(--color-text-white);
+  box-shadow: 0 10px 24px rgba(240, 94, 22, 0.2);
+  margin-bottom: 16px;
+  z-index: 2;
+}
+
+.text {
+  font-size: var(--fs-08);
+  color: var(--color-text-gray);
+  line-height: var(--lh-160);
+  margin-top: 0;
+}

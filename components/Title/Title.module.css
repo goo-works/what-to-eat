@@ -1,0 +1,26 @@
+
+.resultTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-01);
+  margin: 0 0 1rem 0;
+  color: var(--color-text-dark);
+  font-size: var(--fs-12);
+  font-weight: 700;
+  text-align: left;
+}
+
+.resultTitle span {
+  padding-left: 1rem;
+  color: var(--color-text-gray);
+  font-size: var(--fs-08);
+  font-weight: 500;
+}
+
+.resultText {
+  margin: 0 0 1rem 0;
+  color: var(--color-text-gray);
+  font-size: var(--fs-08);
+  line-height: var(--lh-160);
+  text-align: left;
+}

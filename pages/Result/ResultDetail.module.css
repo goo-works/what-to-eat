@@ -1,0 +1,258 @@
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--contentWidth) - 2px);
+  height: 100%;
+  margin: 30px auto;
+  background-color: var(--color-white);
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-bottom: 1px solid var(--color-tab-bg);
+}
+
+.header h2 {
+  margin: 0;
+  color: var(--color-text-dark);
+  font-size: var(--fs-10);
+  font-weight: bold;
+}
+
+.iconBtn {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--color-text-gray);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.iconBtn:first-child {
+  left: 12px;
+}
+
+.iconBtn:last-child {
+  right: 12px;
+}
+
+.iconBtn:hover {
+  color: var(--color-primary);
+}
+
+.iconBtn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.favoriteActive {
+  color: var(--color-primary);
+}
+
+.body {
+  flex: 1;
+  height: 70%;
+  padding: 20px 16px;
+  overflow-y: auto;
+}
+
+.detailContainer {
+  padding: 0;
+}
+
+.detailImageWrapper {
+  position: relative;
+  width: 100%;
+  text-align: center;
+}
+
+.detailImage {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.imageDots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background-color: #ccc;
+  border-radius: 50%;
+}
+
+.dot.active {
+  background-color: var(--color-primary);
+}
+
+.shopTitle {
+  margin: 16px 0 8px;
+  color: var(--color-text-dark);
+  font-size: var(--fs-12);
+  font-weight: bold;
+}
+
+.shopSummary {
+  margin-bottom: 16px;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-01);
+  margin-bottom: 4px;
+  color: var(--color-text-gray);
+  font-size: var(--fs-08);
+}
+.summaryRow span  {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-01);
+}
+.ratingScore {
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-08);
+  color: var(--color-primary);
+  font-weight: bold;
+  gap: var(--gap-01);
+}
+
+.metaInfo {
+  color: var(--color-text-gray);
+}
+
+.tagContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.categoryTag {
+  padding: 8px 12px;
+  background-color: var(--color-tab-bg);
+  color: var(--color-primary);
+  font-size: var(--fs-06);
+  font-weight: bold;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.icon {
+  width: 16px;
+  height: auto;
+}
+
+.infoList {
+  margin-bottom: 24px;
+  padding: 16px;
+  background-color: #f8f8f8;
+  border-radius: 12px;
+}
+
+.infoItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.infoItem:last-child {
+  margin-bottom: 0;
+}
+
+.infoIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  color: var(--color-primary);
+}
+
+.infoIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.infoText {
+  display: flex;
+  flex-direction: column;
+}
+
+.infoLabel {
+  margin-bottom: 2px;
+  color: var(--color-text-gray);
+  font-size: var(--fs-08);
+}
+
+.infoValue {
+  color: var(--color-text-dark);
+  font-size: var(--fs-08);
+  line-height: 1.6;
+}
+
+.footer {
+  height: 20%;
+  padding: 16px;
+  border-top: 1px solid var(--color-tab-bg);
+  text-align: center;
+}
+
+.primaryButton {
+  width: 154px;
+  margin: 0 auto;
+  padding: 14px;
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: 24px;
+  color: var(--color-white);
+  font-size: var(--fs-09);
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+  cursor: pointer;
+}
+
+.primaryButton:hover {
+  opacity: 0.9;
+}
+
+.primaryButton:active {
+  transform: scale(0.98);
+}

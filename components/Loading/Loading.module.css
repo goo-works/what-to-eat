@@ -1,0 +1,179 @@
+.root {
+  background: var(--color-primary, var(--color-primary));
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  opacity: 1;
+  transition: all 0.5s;
+}
+
+.contents {
+  position: fixed;
+  top: calc(50% - 50px);
+  left: 50%;
+  transform: translate(-50%);
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==========================================
+   マッチ画面のテキスト演出 (追加・修正部分)
+   ========================================== */
+.matchText {
+  overflow: hidden; 
+  white-space: nowrap; 
+  animation: revealText 0.2s ease-out forwards;
+  transform: rotate(-2deg);
+  padding: 10px;
+}
+
+.matchText h2 {
+  position: relative;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--color-primary-hover, var(--color-primary));
+  margin: 0;
+  background: var(--color-white, var(--color-white));
+  padding: 10px 24px;
+  font-style: italic;
+  text-align: left;
+}
+
+.matchText h2::before {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  content: "";
+  display: inline-block;
+  background: var(--color-white, var(--color-white));
+  width: 100px;
+  height: 2px;
+}
+
+.matchText h2::after {
+  position: absolute;
+  bottom: -10px;
+  right: 0;
+  content: "";
+  display: inline-block;
+  background: var(--color-white, var(--color-white));
+  width: 100px;
+  height: 2px;
+}
+
+@keyframes revealText {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* ==========================================
+   ステップアニメーション (prev / next)
+   ========================================== */
+.stepWrapper {
+  opacity: 1 !important;
+}
+
+.step {
+  position: fixed;
+  top: calc(50% - 50px);
+  left: 50%;
+  transform: translate(-50%);
+  width: calc(64px * 3);
+  height: 100px;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.step span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.step span::before,
+.step span::after,
+.step span img {
+  width: 35px;
+  height: 64px;
+  opacity: 0.2;
+  animation: arrowFlow 2s infinite;
+}
+
+.step span :global(.next)::before,
+.step span :global(.next)::after {
+  content: "";
+  display: inline-block;
+  background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJf44Os44Kk44Ok44O8XzIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDUxLjg3IDk2LjExIj48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6I2ZmZjt9PC9zdHlsZT48L2RlZnM+PGcgaWQ9Il/jg6zjgqTjg6Tjg7xfMS0yIj48cG9seWdvbiBjbGFzcz0iY2xzLTEiIHBvaW50cz0iNTEuODcgNDguMDYgNTEuODcgNDguMDUgNTEuOD🏽NDggbmI0MSAuMTIgMCAwIDMxLjUyIDQ4LjA2IDAgOTYuMEx Taxi0MSAwNS45OSA1MS44MyA0OC4xMSA1MS44NyA0OC4wNiA1MS44NyA0OC4wNiIvPjwvZz48L3N2Zz4=");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.step span :global(.prev)::before,
+.step span :global(.prev)::after {
+  content: "";
+  display: inline-block;
+  background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iX+ODrOOCpOODpOODvF8yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUxLjkgSTYuMSI+CiAgPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbXVzdHJhdG9yIDI5LjguMiwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDIuMS4xIEJ1aWxkIDMpICAtLT4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLnN0MCB7CiAgICAgICAgZmlsbDogI2ZmZjsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPGcgaWQ9Il/jg6zjgqTjg6Tjg7xfMS0yIj4KICAgIDxwb2x5Z29uIGNsYXNzPSJzdDAiIHBvaW50cz0iMCA0OCAwIDg4LjEgMCA0OC4xIDMwLjUgOTYgNTEuOSA5Ni4xIDIwLjMgNDggNTEuOSAwIDMwLjUgLjEgMCA0OCAwIDg4IDAgNDgiLz4KICA8L2c+Cjwvc3ZnPg==");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.step span :global(.next)::before { animation-delay: 0s; }
+.step span :global(.next) img { animation-delay: 0.3s; }
+.step span :global(.next)::after { animation-delay: 0.6s; }
+
+.step span :global(.prev)::before { animation-delay: 0.6s; }
+.step span :global(.prev) img { animation-delay: 0.3s; }
+.step span :global(.prev)::after { animation-delay: 0s; }
+
+@keyframes arrowFlow {
+  0%, 100% { opacity: 0.2; transform: translateX(0); }
+  30% { opacity: 1; }
+  60% { opacity: 0.2; }
+}
+
+/* ==========================================
+   検索アニメーション (pin-wave)
+   ========================================== */
+.wave {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100px;
+  height: 100px;
+}
+
+.wave::before,
+.wave::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  border-radius: 50%;
+  border: 5px solid var(--color-white, var(--color-white));
+  opacity: 0;
+  animation: pin-wave 2s ease-out infinite;
+}
+
+.wave::after {
+  animation-delay: 1s;
+}
+
+.pin {
+  text-align: center;
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20xmlns%3Axlink%3D'http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink'%20version%3D'1.1'%20width%3D'256'%20height%3D'256'%20viewBox%3D'0%200%20256%20256'%20xml%3Aspace%3D'preserve'%3E%0A%3Cg%20style%3D'stroke%3A%20none%3B%20strokeWidth%3A%200%3B%20stroke-dasharray%3A%20none%3B%20strokeLinecap%3A%20butt%3B%20strokeLinejoin%3A%20miter%3B%20stroke-miterlimit%3A%2010%3B%20fill%3A%20none%3B%20fill-rule%3A%20nonzero%3B%20opacity%3A%201%3B'%20transform%3D'translate(1.4065934065934016%201.4065934065934016)%20scale(2.81%202.81)'%3E%0A%09%3Cpath%20d%3D'M%2045%200%20C%2025.463%200%209.625%2015.838%209.625%2035.375%20c%200%208.722%203.171%2016.693%208.404%2022.861%20L%2045%2090%20l%2026.97%20-31.765%20c%205.233%20-6.167%208.404%20-14.139%208.404%20-22.861%20C%2080.375%2015.838%2064.537%200%2045%200%20z%20M%2045%2048.705%20c%20-8.035%200%20-14.548%20-6.513%20-14.548%20-14.548%20c%200%20-8.035%206.513%20-14.548%2014.548%20-14.548%20s%2014.548%206.513%2014.548%2014.548%20C%2059.548%2042.192%2053.035%2048.705%2045%2048.705%20z'%20style%3D'stroke%3A%20none%3B%20strokeWidth%3A%201%3B%20stroke-dasharray%3A%20none%3B%20strokeLinecap%3A%20butt%3B%20strokeLinejoin%3A%20miter%3B%20stroke-miterlimit%3A%2010%3B%20fill%3A%20rgb(255%2C255%2C255)%3B%20fill-rule%3A%20nonzero%3B%20opacity%3A%201%3B'%20transform%3D'%20matrix(1%200%200%201%200%200)%20'%20strokeLinecap%3D'round'%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: 3;
+  transition: all 2s;
+}
+
+@keyframes pin-wave {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}

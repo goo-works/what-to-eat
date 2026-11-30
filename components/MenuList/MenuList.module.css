@@ -1,0 +1,61 @@
+
+.menuList {
+  background-color: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.01);
+  margin-bottom: 16px;
+}
+
+.menuItem {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #fafafa;
+  padding: 16px 20px;
+  cursor: pointer;
+}
+
+.menuItem:last-child {
+  border-bottom: none;
+}
+
+.menuItemLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bgOrangeCircle {
+  background-color: var(--color-primary);
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menuLabel {
+  font-size: 14px;
+  color: #333333;
+  font-weight: 600;
+}
+
+.arrow {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  border: 2px solid var(--color-text-gray);
+  width: 10px;
+  height: 10px;
+  border-left: none;
+  border-bottom: none;
+}

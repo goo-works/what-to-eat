@@ -1,0 +1,381 @@
+
+.shopCard {
+  display: flex;
+  background-color: var(--color-white, white);
+  border-radius: 12px;
+  box-shadow: 0 0px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  height: 116px;
+  align-items: stretch;
+}
+
+.shopImage {
+  position: relative;
+  width: 40%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.shopImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  -webkit-user-select: none;
+  user-select: none;        
+}
+
+.shopInfo {
+  width: 60%;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.shopInfo h3 {
+  font-size: 0.9rem;
+  font-weight: bold;
+  line-height: 1.35;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #222;
+}
+
+.optionIcon {
+  width: auto;
+  height: 14px;
+  aspect-ratio: 1/1;
+}
+
+.metaGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.shopInfo span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: #636e72;
+}
+
+.favoriteButton {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b2bec3;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #b2bec3;
+  border-radius: 999px;
+  padding: 6px;
+}
+
+.favoriteButton svg {
+  width: 100%;
+  height: 100%;
+  transform: scale(0.85);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.favoriteButton.active {
+  color: var(--color-primary);
+}
+
+.favoriteButton.active svg {
+  transform: scale(1);
+}
+
+.frontButton {
+  position: relative;
+  background: var(--color-primary);
+  width: 164px;
+  height: 48px;
+  color: var(--color-text-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  border: none;
+  border-radius: 999px;
+  font-weight: 500;
+  box-shadow: 0 0 4px rgba(230, 230, 230, 0.2);
+  cursor: pointer;
+  z-index: 2;
+  margin: 20px auto;
+  user-select: none;
+  transition: background 0.2s ease;
+}
+
+.frontButton:hover {
+  background: var(--color-primary);
+}
+
+.frontButton:active {
+  transform: scale(0.96);
+}
+
+.shopOpen {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 4px 10px;
+  font-size: 0.6rem;
+  color: var(--color-white);
+  background: var(--color-yellow);
+  border-radius: 999px;
+}
+
+.shopOpen.isOpen {
+  background: var(--color-green);
+}
+
+/* ==========================================
+   詳細画面用スタイル (今後のコンポーネント用)
+   ========================================== */
+.detailContainer {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  background-color: var(--color-white);
+  font-family: sans-serif;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.detailHeader {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 15px;
+}
+
+.iconBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2d3436;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.iconBtn:global(.favorite-active) {
+  color: var(--color-primary);
+}
+
+.detailImageWrapper {
+  width: 100%;
+  height: 240px;
+  position: relative;
+}
+
+.detailImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.imageDots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.dot:global(.active) {
+  background-color: var(--color-white, #ffffff);
+  width: 16px;
+  border-radius: 3px;
+}
+
+.detailContent {
+  padding: 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.shopTitle {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin: 0 0 10px 0;
+  color: #2d3436;
+}
+
+.shopSummary {
+  margin-bottom: 15px;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.ratingScore {
+  font-weight: bold;
+  color: #fab1a0;
+}
+
+.reviewCount {
+  color: #b2bec3;
+  font-size: 0.8rem;
+}
+
+.metaInfo {
+  margin-top: 4px;
+  color: #636e72;
+  gap: 12px;
+}
+
+.tagContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.categoryTag {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 15px;
+  background-color: #ffeaa7;
+  font-weight: 500;
+}
+
+.shopDescription {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #2d3436;
+  margin: 0 0 20px 0;
+}
+
+.infoList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 30px;
+  border-top: 1px solid #f1f2f6;
+  padding-top: 15px;
+}
+
+.infoItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.infoIcon {
+  font-size: 1.1rem;
+  margin-top: 2px;
+}
+
+.infoText {
+  display: flex;
+  flex-direction: column;
+}
+
+.infoLabel {
+  font-size: 0.75rem;
+  color: #b2bec3;
+}
+
+.infoValue {
+  font-size: 0.9rem;
+  color: #2d3436;
+  margin-top: 2px;
+}
+
+/* 既存の .tabContainer を上書き、または追加 */
+.tabContainer {
+  position: relative;
+  display: flex;
+  width: 100%; /* 必要に応じてサイズ変更（例: 100% などでもOK） */
+  margin: 16px auto; /* 中央寄せ */
+  padding: 2px;
+  background-color: #f4f4f5; /* 土台の薄いグレー（iOS風） */
+  border-radius: 9999px; /* カプセル型 */
+  overflow: hidden;
+}
+
+/* 💡 新しく追加：スライドする黒い背景 */
+.slider {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  bottom: 2px;
+  width: calc(50% - 2px); /* 2択なので50%（パディング分の2pxを引く） */
+  background-color: var(--color-gray); /* 濃い黒（最初の画像のボタン色） */
+  border-radius: 9999px;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1); /* iOSっぽい滑らかな加速・減速 */
+  z-index: 1;
+}
+
+/* 既存の .tabButton を上書き */
+.tabButton {
+  position: relative;
+  flex: 1; /* 幅を均等にする */
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #71717a; /* 選択されていない時の文字色 */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  z-index: 2; /* スライダー（黒背景）より上に重ねて文字を読ませる */
+  transition: color 0.25s ease;
+}
+
+/* 既存の .tabButton.active を上書き */
+.tabButton.active {
+  color: #ffffff; /* 黒背景の上に来るので白文字に */
+}
+
+.date {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  color: var(--color-white);
+  font-size: var(--fs-06);
+  font-weight: 500;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+  z-index: 3;
+}

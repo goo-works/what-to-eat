@@ -1,0 +1,43 @@
+{
+  "name": "what-to-eat",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@floating-ui/react": "^0.27.20",
+    "@hookform/resolvers": "^7.0.3",
+    "@react-spring/web": "^10.1.2",
+    "@tippyjs/react": "^4.2.6",
+    "firebase": "^13.2.0",
+    "framer-motion": "^14.9.1",
+    "igniteui-react": "^19.9.1",
+    "motion": "^14.9.1",
+    "next": "16.4.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-hook-form": "^7.91.0",
+    "simplebar-react": "^3.3.2",
+    "swiper": "^14.4.0",
+    "tippy.js": "^6.3.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.5",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "allowScripts": {
+    "@firebase/util@1.15.3": true,
+    "protobufjs@7.6.6": true
+  }
+}

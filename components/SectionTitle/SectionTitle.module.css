@@ -1,0 +1,17 @@
+.sectionTitle {
+  font-size: var(--fs-09);
+  font-weight: 800;
+  color: var(--color-text-dark);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-01);
+}
+
+.sectionTitle::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  background-color: var(--color-primary);
+}

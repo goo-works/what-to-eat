@@ -1,0 +1,49 @@
+
+/* ==========================================
+   追加：フォームエリアのスタイル
+   ========================================== */
+
+/* フォーム全体の囲み */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px; 
+  margin-top: 16px;
+  text-align: left;
+}
+
+/* 入力欄（メール・パスワード）のスタイル */
+input.input[type="email"],
+input.input[type="password"] { /* 💡パスワード用に入力タイプが増えてもいいように指定 */
+  width: 100%;
+  background-color: #f8f8f8;
+  border: 1px solid #e0e0e0;
+  border-radius: 5px; /* 少し角を丸くして今っぽく */
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #333333;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+/* 入力欄がクリック（フォーカス）されたとき */
+input.input[type="email"]:focus,
+input.input[type="password"]:focus {
+  border-color: #ff6b00; /* アプリのテーマオレンジにする */
+  background-color: #ffffff; /* 背景を白にして入力中を目立たせる */
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1); /* うっすらオレンジの光を纏わせる */
+}
+
+/* 入力欄のプレースホルダー（薄い文字） */
+input.input::placeholder {
+  color: #aaaaaa;
+  font-size: 13px;
+}
+
+/* 入力欄の下にあるエラーメッセージ用（<p>タグ） */
+form p.error {
+  font-size: 11px;
+  color: #ff3b30; /* 警告用の赤色 */
+  margin: 2px 0; /* 入力欄とのほんの少しの隙間 */
+  min-height: 1rem; /* エラーが無い時も高さがガタつかないように固定 */
+}
