@@ -15,7 +15,7 @@ import styles from '@/components/Auth/EmailSignupForm/EmailSignupForm.module.css
 
 // ログイン用バリデーション
 const loginSchema = z.object({
-  email: z.email({ message: "正しいメールアドレスの形式で入力してください" }).min(1, { message: "メールアドレスは必須です" }),
+  email: z.string().min(1, { message: "メールアドレスは必須です" }).email({ message: "正しいメールアドレスの形式で入力してください" }),
   password: z.string().min(12, { message: "パスワードは12文字以上必要です" }),
 });
 
@@ -111,7 +111,9 @@ function EmailLoginForm({ onClose }: EmailLoginFormProps) {
       await signInWithPopup(auth, googleProvider);
       onClose();
     } catch (error: any) {
-      setServerError("Googleログイン中にエラーが発生しました。");
+      if (error.code !== "auth/popup-closed-by-user") {
+        setServerError("Googleログイン中にエラーが発生しました。");
+      }
     } finally {
       setLoading(false);
     }
@@ -206,7 +208,7 @@ function EmailLoginForm({ onClose }: EmailLoginFormProps) {
       >
         <svg
           className={styles.googleIcon}
-          xmlns="http://w3.org"
+          xmlns="http://w3.org" 
           viewBox="0 0 48 48"
         >
           <path

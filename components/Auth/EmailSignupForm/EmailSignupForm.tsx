@@ -10,7 +10,7 @@ import FormInput from '@/components/Auth/FormInput/FormInput'
 import styles from '@/components/Auth/EmailSignupForm/EmailSignupForm.module.css';
 
 const formSchema = z.object({
-email: z.email({ message: "正しいメールアドレスの形式で入力してください" }).min(1, { message: "メールアドレスは必須です" }),
+email: z.string().min(1, { message: "メールアドレスは必須です" }).email({ message: "正しいメールアドレスの形式で入力してください" }),
   password: z.string().min(12, { message: "パスワードは12文字以上必要です" }),
   confirmPassword: z.string().min(1, { message: "確認用パスワードを入力してください" }),
 }).refine((data) => data.password === data.confirmPassword, {
@@ -68,18 +68,23 @@ function EmailSignupForm( {onClose} : EmailSignupFormProps ) {
   const handleGoogleSignup = async () => {
     setServerError(null);
     try {
+      setLoading(true)
       await signInWithPopup(auth, googleProvider);
+      onClose()
     } catch (error: any) {
-      setServerError("Googleログイン中にエラーが発生しました。");
+      if (error.code !== "auth/popup-closed-by-user") {
+          setServerError("Googleログイン中にエラーが発生しました。");
+        }
     } finally {
       setLoading(false)
-      onClose()
     }
   };
 
   return (
     <>
       <form onSubmit={handleSubmit(onSubmit)}>
+
+        {serverError && <p className={styles.serverError}>{serverError}</p>}
 
         {inputFields.map((field) => (
 
@@ -109,6 +114,7 @@ function EmailSignupForm( {onClose} : EmailSignupFormProps ) {
           type="button"
           onClick={handleGoogleSignup}
           className={styles.googleButton}
+          disabled={isSubmitting || loading}
         >
           <svg
             className={styles.googleIcon}

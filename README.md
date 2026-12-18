@@ -2,7 +2,7 @@
 
 「今日どこで何を食べよう？」という迷いを、直感的なスワイプUIでサクッと解決する飲食店提案Webアプリです。
 
-**公開URL（Vercel）**: `https://what-to-eat.vercel.app`  
+**公開URL（Vercel）**: `https://what-to-eat-tan.vercel.app/`  
 **技術ブログ**: `https://goo-works.vercel.app/works/i8j_jf4p6be`
 
 ---
