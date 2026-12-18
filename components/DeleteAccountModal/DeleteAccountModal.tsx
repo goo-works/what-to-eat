@@ -63,7 +63,7 @@ export default function DeleteAccountModal({ setIsOpen }: DeleteAccountModalProp
       // Firebase Authentication からユーザーを削除
       await deleteUser(firebaseUser);
 
-      // このアプリ用のローカルストレージお掃除＆リロード（/api/logout と /login は不要）
+      // このアプリ用のローカルストレージお掃除＆リロード
       removeUser();
       removeAuthUser();
       removeCurrentUserId();
@@ -94,15 +94,10 @@ export default function DeleteAccountModal({ setIsOpen }: DeleteAccountModalProp
       <div className={styles.content} onClick={(e) => e.stopPropagation()}>
         <h2>本当に削除しますか</h2>
 
-        {/* ▼ form で囲んで onSubmit={handleDelete} に繋ぐ */}
         <form onSubmit={handleDelete}>
-          {/* ▼ メール登録ユーザーのときだけパスワード入力欄を出す */}
           {isPasswordUser && (
-            <div style={{ marginTop: "16px", textAlign: "left" }}>
-              <label
-                htmlFor="delete-password"
-                style={{ display: "block", fontSize: "14px", marginBottom: "6px" }}
-              >
+            <div className={styles.inputGroup}>
+              <label htmlFor="delete-password" className={styles.label}>
                 確認のためパスワードを入力してください
               </label>
               <input
@@ -111,22 +106,12 @@ export default function DeleteAccountModal({ setIsOpen }: DeleteAccountModalProp
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="現在のパスワード"
-                style={{
-                  width: "100%",
-                  padding: "10px",
-                  borderRadius: "6px",
-                  border: "1px solid #ccc",
-                }}
+                className={styles.input}
               />
             </div>
           )}
 
-          {/* ▼ エラー文を表示する */}
-          {error && (
-            <p style={{ color: "#e53e3e", fontSize: "13px", marginTop: "10px" }}>
-              {error}
-            </p>
-          )}
+          {error && <p className={styles.errorMessage}>{error}</p>}
 
           <div className={styles.buttonWrapper}>
             <button
@@ -137,7 +122,6 @@ export default function DeleteAccountModal({ setIsOpen }: DeleteAccountModalProp
             >
               いいえ
             </button>
-            {/* ▼ type="submit" だけにして onClick は消す */}
             <button
               type="submit"
               disabled={isDeleting}
@@ -147,7 +131,7 @@ export default function DeleteAccountModal({ setIsOpen }: DeleteAccountModalProp
                 ? "削除中..."
                 : isPasswordUser
                 ? "はい"
-                : "はい"}
+                : "Google認証して削除"}
             </button>
           </div>
         </form>
