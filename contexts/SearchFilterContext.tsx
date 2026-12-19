@@ -17,7 +17,7 @@ export type SearchFilterParams = {
 }
 
 export const INITIAL_FILTER_PARAMS: SearchFilterParams = {
-  distance: 10,
+  distance: 5,
   isOpenOnly: true,
   category: "すべて",
   price: "1,000〜2,000円",

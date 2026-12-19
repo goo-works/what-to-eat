@@ -37,7 +37,7 @@ export default function App() {
     //お店を検索
     await startSearch();
     //2秒待ったら、終了
-    await new Promise((resolve) => setTimeout(resolve,2000))
+    await new Promise((resolve) => setTimeout(resolve,2000)) //ここでshop情報を持ってくる
     //swipe画面に変更
     setScreen('search');
 

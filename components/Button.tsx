@@ -12,10 +12,9 @@ export function Button({ isPressed, setIsPressed, onStart, children} : ButtonPro
     className={`button ${isPressed ? "isStart" : ""}`}
     onClick={() => {
       setIsPressed(true)
-
       setTimeout(() => {
         onStart()
-         setIsPressed(false) 
+        setIsPressed(false) 
       }, 1000)
     }}
     >{children}</button>
