@@ -4,12 +4,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '4',
     name: '本格インドカレー スパイス天国',
-    image: [
-      'https://picsum.photos/id/10/200/240',
-      'https://picsum.photos/id/13/200/240',
-      'https://picsum.photos/id/1/200/240',
-      'https://picsum.photos/id/20/200/240'
-    ],
+    image: ['/assets/dummy/dummy-shop01.jpg'],
     category: 'カレー',
     address: '東京都渋谷区道玄坂...',
     rating: 4.6,
@@ -27,12 +22,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '5',
     name: '隠れ家イタリアン 庭園',
-    image: [
-      'https://picsum.photos/id/10/200/240',
-      'https://picsum.photos/id/13/200/240',
-      'https://picsum.photos/id/1/200/240',
-      'https://picsum.photos/id/20/200/240'
-    ],
+    image: ['/assets/dummy/dummy-shop02.jpg'],
     category: 'イタリアン',
     address: '東京都渋谷区神宮前...',
     rating: 4.7,
@@ -51,7 +41,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '6',
     name: '和モダン割烹 織火',
-    image: ['https://picsum.photos/200/240'],
+    image: ['/assets/dummy/dummy-shop03.jpg'],
     category: '和食',
     address: '東京都渋谷区円山町...',
     rating: 4.9,
@@ -69,7 +59,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '7',
     name: '大衆酒場 とん吉',
-    image: ['https://picsum.photos/200/240'],
+    image: ['/assets/dummy/dummy-shop04.jpg'],
     category: '居酒屋',
     address: '東京都渋谷区宇田川町...',
     rating: 4.2,
@@ -87,7 +77,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '8',
     name: 'Green & Fresh サラダスタンド',
-    image: ['/assets/dummy/dummy-shop02.jpg'],
+    image: ['/assets/dummy/dummy-shop05.jpg'],
     category: 'ヘルシー',
     address: '東京都渋谷区神南...',
     rating: 4.4,
@@ -105,7 +95,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '9',
     name: '築地直送 すし誠',
-    image: ['https://picsum.photos/200/240'],
+    image: ['/assets/dummy/dummy-shop06.jpg'],
     category: '寿司',
     address: '東京都渋谷区渋谷...',
     rating: 4.5,
@@ -123,7 +113,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '10',
     name: '手作りドーナツ ぽんぽこ',
-    image: ['https://picsum.photos/200/240'],
+    image: ['/assets/dummy/dummy-shop07.jpg'],
     category: 'スイーツ',
     address: '東京都渋谷区桜丘町...',
     rating: 4.1,
@@ -141,7 +131,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '11',
     name: '炭火焼鳥 とりまる',
-    image: ['https://picsum.photos/id/42/200/240'],
+    image: ['/assets/dummy/dummy-shop08.jpg'],
     category: '焼き鳥',
     address: '東京都渋谷区恵比寿...',
     rating: 4.3,
@@ -159,7 +149,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '12',
     name: '渋谷餃子研究所',
-    image: ['/assets/dummy/dummy-shop03.jpg'],
+    image: ['/assets/dummy/dummy-shop09.jpg'],
     category: '中華',
     address: '東京都渋谷区渋谷...',
     rating: 4.2,
@@ -177,7 +167,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '13',
     name: '濃厚豚骨らーめん 黒潮',
-    image: ['/assets/dummy/dummy-shop04.jpg'],
+    image: ['/assets/dummy/dummy-shop10.jpg'],
     category: 'ラーメン',
     address: '東京都渋谷区道玄坂...',
     rating: 4.5,
@@ -195,7 +185,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '14',
     name: '石窯ピッツァ トラットリア',
-    image: ['https://picsum.photos/id/1080/200/240'],
+    image: ['/assets/dummy/dummy-shop11.jpg'],
     category: 'イタリアン',
     address: '東京都渋谷区代官山...',
     rating: 4.8,
@@ -213,7 +203,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '15',
     name: 'おばんざい食堂 こまち',
-    image: ['https://picsum.photos/id/493/200/240'],
+    image: ['/assets/dummy/dummy-shop12.jpg'],
     category: '和食',
     address: '東京都渋谷区恵比寿西...',
     rating: 4.6,
@@ -231,7 +221,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '16',
     name: '韓国屋台 ソウル食堂',
-    image: ['/assets/dummy/dummy-shop05.jpg'],
+    image: ['/assets/dummy/dummy-shop13.jpg'],
     category: '韓国料理',
     address: '東京都渋谷区神宮前...',
     rating: 4.4,
@@ -249,7 +239,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '17',
     name: '海鮮丼 うみの家',
-    image: ['https://picsum.photos/id/292/200/240'],
+    image: ['/assets/dummy/dummy-shop14.jpg'],
     category: '海鮮',
     address: '東京都渋谷区神南...',
     rating: 4.5,
@@ -267,7 +257,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '18',
     name: '焼肉 炎の宴',
-    image: ['https://picsum.photos/id/835/200/240'],
+    image: ['/assets/dummy/dummy-shop15.jpg'],
     category: '焼肉',
     address: '東京都渋谷区道玄坂...',
     rating: 4.7,
@@ -285,7 +275,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '19',
     name: '森のカフェ ミドリ',
-    image: ['https://picsum.photos/id/1060/200/240'],
+    image: ['/assets/dummy/dummy-shop16.jpg'],
     category: 'カフェ',
     address: '東京都渋谷区代々木...',
     rating: 4.3,
@@ -303,7 +293,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '20',
     name: '洋食キッチン まるやま',
-    image: ['https://picsum.photos/id/488/200/240'],
+    image: ['/assets/dummy/dummy-shop17.jpg'],
     category: '洋食',
     address: '東京都渋谷区円山町...',
     rating: 4.1,
@@ -321,7 +311,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '21',
     name: '本格タイ料理 バンコク屋',
-    image: ['https://picsum.photos/id/1080/200/240'],
+    image: ['/assets/dummy/dummy-shop18.jpg'],
     category: 'アジア料理',
     address: '東京都渋谷区神南...',
     rating: 4.4,
@@ -339,7 +329,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '22',
     name: 'とろけるチーズバーガー',
-    image: ['https://picsum.photos/id/139/200/240'],
+    image: ['/assets/dummy/dummy-shop19.jpg'],
     category: 'ハンバーガー',
     address: '東京都渋谷区神宮前...',
     rating: 4.6,
@@ -357,7 +347,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '23',
     name: '季節のパフェ 果実園',
-    image: ['https://picsum.photos/id/1080/200/240'],
+    image: ['/assets/dummy/dummy-shop20.jpg'],
     category: 'スイーツ',
     address: '東京都渋谷区恵比寿...',
     rating: 4.8,
@@ -375,7 +365,7 @@ export const MOCK_SHOPS: Shop[] = [
   {
     id: '24',
     name: '立ち食いそば 山吹',
-    image: ['https://picsum.photos/id/292/200/240'],
+    image: ['/assets/dummy/dummy-shop21.jpg'],
     category: 'そば',
     address: '東京都渋谷区渋谷...',
     rating: 4.0,

@@ -92,20 +92,42 @@ export default function DeleteAccountModal({ setIsOpen }: DeleteAccountModalProp
       onClick={() => !isDeleting && setIsOpen(false)}
     >
       <div className={styles.content} onClick={(e) => e.stopPropagation()}>
-        <h2>本当に削除しますか</h2>
+        {/* 警告アイコンバッジ */}
+        <div className={styles.iconBadge} aria-hidden="true">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+        </div>
+
+        <h2>アカウントを削除しますか？</h2>
+        <p className={styles.description}>
+          この操作は取り消すことができません。<br />
+          保存されたデータはすべて完全に削除されます。
+        </p>
 
         <form onSubmit={handleDelete}>
           {isPasswordUser && (
             <div className={styles.inputGroup}>
               <label htmlFor="delete-password" className={styles.label}>
-                確認のためパスワードを入力してください
+                確認用パスワード
               </label>
               <input
                 id="delete-password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="現在のパスワード"
+                placeholder="現在のパスワードを入力"
                 className={styles.input}
               />
             </div>
@@ -120,7 +142,7 @@ export default function DeleteAccountModal({ setIsOpen }: DeleteAccountModalProp
               disabled={isDeleting}
               className={styles.buttonCancel}
             >
-              いいえ
+              キャンセル
             </button>
             <button
               type="submit"
@@ -130,7 +152,7 @@ export default function DeleteAccountModal({ setIsOpen }: DeleteAccountModalProp
               {isDeleting
                 ? "削除中..."
                 : isPasswordUser
-                ? "はい"
+                ? "削除する"
                 : "Google認証して削除"}
             </button>
           </div>
