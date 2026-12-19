@@ -28,6 +28,7 @@ export default function Swipe({ onFinish }: SwipeProps) {
   const { isFinished, setIsFinished } = useScreen();
 
   const [swipeDirection, setSwipeDirection] = useState<'left' | 'right' | 'center' | null>(null);
+  const isAnimatingRef = useRef(false);
 
   const dragX = useMotionValue(0); 
   const cardRotate = useTransform(dragX, [-200, 200], [-15, 15]);
@@ -77,15 +78,18 @@ export default function Swipe({ onFinish }: SwipeProps) {
 
   const remainingShops = useMemo(() => {
     return optionFilteredShops.filter(shop => !dismissedIds.includes(shop.id));//useMemoでdismissedIdsの値が変わった時だけ値を再記録 
-  },[dismissedIds]);
+  },[optionFilteredShops, dismissedIds]);
 
   const handleSwipeAction = async (direction: 'left' | 'right', shopId: string) => {
+
+    if(isAnimatingRef.current) return;
 
     //一番手前にあるお店
     const activeShop = remainingShops[0];
     //お店がない場合は終了する
-    if (!activeShop) return;    
+    if (!activeShop) return;  
 
+    isAnimatingRef.current = true;
     setSwipeDirection(direction);
 
     //rightだった場合は800pxにして飛ばす
@@ -112,6 +116,8 @@ export default function Swipe({ onFinish }: SwipeProps) {
       ...prev
     ])
 
+    dragX.set(0);
+    setSwipeDirection('center');
 
     //すでにすワイプ済みに追加する
     setDismissedIds((prev) => [...prev, shopId]);
@@ -134,10 +140,10 @@ export default function Swipe({ onFinish }: SwipeProps) {
       }, 1000);
     }
 
-    setSwipeDirection('center');
-    //リセットする
-    dragX.set(0);
-    return
+  setTimeout(() => {
+    isAnimatingRef.current = false;
+  }, 50);
+
   };
 
   const totalSwipedCount = dismissedIds.length;
@@ -165,6 +171,7 @@ export default function Swipe({ onFinish }: SwipeProps) {
 
             <> 
               <motion.div 
+                key={firstCard.id}
                 drag="x"
                 dragConstraints={{ left: 0, right: 0 }}
                 onDrag={(_, info) => {
