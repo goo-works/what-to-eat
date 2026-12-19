@@ -28,6 +28,8 @@ export default function Result() {
   const handleButtonClick = (e: React.MouseEvent, shopId: string) => {
     e.stopPropagation();
 
+    console.log(displayShops)
+
     toggleFavoriteStore(
       shopId,
       isAuthenticated,

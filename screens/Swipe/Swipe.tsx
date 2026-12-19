@@ -8,7 +8,7 @@ import { SwipeCard } from '@/components/SwipeCard/SwipeCard';
 import { Header } from '@/components/Header/Header';
 import { Category } from '@/components/Category/Category';
 import { BottomNavBar } from '@/components/BottomNavBar/BottomNavBar';
-import { saveLikedShop } from '@/utils/swipeStorage'
+import { saveLikedShop, saveHistoryList } from '@/utils/swipeStorage'
 import styles from '@/screens/Swipe/Swipe.module.css'; 
 import ProgressBarCount from '@/components/ProgressBarCount/ProgressBarCount';
 import { useUI } from '@/contexts/UIContext';
@@ -100,21 +100,23 @@ export default function Swipe({ onFinish }: SwipeProps) {
     //いいねの時はすでにあるいいねに追加する
     if (direction === 'right') {
       setFinalLikedShops((prev) => {
-        const update =    [...prev, activeShop]
+        const update = [...prev, activeShop]
         saveLikedShop(update)
         return update
       }    
     );
     }
 
-    setHistoryList((prev) => [
-      {
-        shop: activeShop,
+    setHistoryList((prev) => {
+      const update = [
+        { shop: activeShop,
         swipedAt: new Date(),
-        direction: direction
-      },
-      ...prev
-    ])
+        direction: direction},
+        ...prev
+      ]
+      saveHistoryList(update)
+      return update
+    })
 
     dragX.set(0);
     setSwipeDirection('center');

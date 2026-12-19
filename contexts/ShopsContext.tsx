@@ -1,8 +1,8 @@
 "use client";
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { Shop } from '@/types/index';
 import { MOCK_SHOPS } from '@/utils/mockData';
-import { getLikedShop } from '@/utils/swipeStorage';
+import { getLikedShop, getFavoriteShops } from '@/utils/swipeStorage';
 
 // 1. Contextの型定義（中身は現在のリターン値と同じ）
 type ShopsContextType = {
@@ -23,10 +23,22 @@ const ShopsContext = createContext<ShopsContextType | undefined>(undefined);
 export const ShopsProvider = ({ children }: { children: React.ReactNode }) => {
   // 💡 あなたが書いたステートとロジックをそのままここに引っ越し！
   const [shops, setShops] = useState<Shop[]>(MOCK_SHOPS);
-  const [finalLikedShops, setFinalLikedShops] = useState<Shop[]>(() => getLikedShop() || []);
+  const [finalLikedShops, setFinalLikedShops] = useState<Shop[]>([]);
   const [favoriteShops, setIsFavoriteShops] = useState<Shop[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+    const savedLiked = getLikedShop();
+    if (savedLiked && savedLiked.length > 0) {
+      setFinalLikedShops(savedLiked);
+    }
+
+    const savedFavorites = getFavoriteShops();
+    if (savedFavorites && savedFavorites.length > 0) {
+      setIsFavoriteShops(savedFavorites);
+    }
+  }, []);
 
   const startSearch = async (): Promise<Shop[]> => {
     setLoading(true);

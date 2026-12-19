@@ -1,8 +1,9 @@
 "use client";
 
-import { createContext, useContext, useState } from 'react'; 
+import { createContext, useContext, useEffect, useState } from 'react'; 
 import type { HistoryItem, Shop } from '@/types/index';
 import type { ReactNode } from 'react';
+import { getHistoryList, saveFavoriteShops, saveHistoryList, saveLikedShop } from '@/utils/swipeStorage';
 
 export type SearchFilterParams = {
   distance: number;
@@ -48,6 +49,8 @@ type SearchFilterContextType = {
     setFinalLikedShops: React.Dispatch<React.SetStateAction<Shop[]>>,
     setIsFavoriteShops: React.Dispatch<React.SetStateAction<Shop[]>>
   ) => void;
+  resetFilters: () => void,
+  syncTempWithApplied: () => void;    
 }
 
 const SearchFilterContext = createContext<SearchFilterContextType | null>(null);
@@ -58,6 +61,14 @@ export function SearchFilterProvider({ children } : { children: ReactNode }) {
   const [appliedFilters, setAppliedFilters] = useState<SearchFilterParams>(INITIAL_FILTER_PARAMS);
   const [dismissedIds, setDismissedIds] = useState<string[]>([]);
   const [historyList, setHistoryList] = useState<HistoryItem[]>([]);
+
+
+  useEffect(() => {
+    const savedHistory = getHistoryList();
+    if (savedHistory && savedHistory.length > 0) {
+      setHistoryList(savedHistory);
+    }
+  },[])
 
   const toggleFavoriteStore = (
     shopId: string,
@@ -71,24 +82,59 @@ export function SearchFilterProvider({ children } : { children: ReactNode }) {
       openAuthModal();
       return;
     }
-    const targetShop = finalLikedShops.find(shop => shop.id === shopId);
+    const targetShop = finalLikedShops.find(shop => shop.id === shopId) || historyList.find((item) => item.shop.id === shopId)?.shop;
+
     if (!targetShop) return;
 
     const newFavorite = !targetShop.favorite;
 
-    setFinalLikedShops((prev) => 
-      prev.map((shop) => shop.id === shopId ? { ...shop, favorite: newFavorite } : shop)
-    );
+    setFinalLikedShops((prev) => {
+      const updated = prev.map((shop) => 
+        shop.id === shopId ? { ...shop, favorite: newFavorite } : shop
+      );
+      saveLikedShop(updated); 
+      return updated;
+    });
+
+   setHistoryList((prev) => {
+      const updated = prev.map((item) =>
+        item.shop.id === shopId
+          ? { ...item, shop: { ...item.shop, favorite: newFavorite } }
+          : item
+      );
+      saveHistoryList(updated); 
+      return updated;
+    });
 
     if (newFavorite) {
-      setIsFavoriteShops(prev => [...prev, { ...targetShop, favorite: true }]);
+      setIsFavoriteShops((prev) => {
+        if (prev.some((s) => s.id === shopId)) return prev;
+        const updated = [...prev, { ...targetShop, favorite: true }];
+        saveFavoriteShops(updated); 
+        return updated;
+      });
     } else {
-      setIsFavoriteShops(prev => prev.filter(shop => shop.id !== shopId));
+      setIsFavoriteShops((prev) => {
+        const updated = prev.filter((shop) => shop.id !== shopId);
+        saveFavoriteShops(updated); 
+        return updated;
+      });
     }
+
+
   };
 
   const resetDismissedIds = () => {
     setDismissedIds([]);
+  };
+
+  const resetFilters = () => {
+    setTempFilters(INITIAL_FILTER_PARAMS);
+    setAppliedFilters(INITIAL_FILTER_PARAMS);
+  }
+
+ const syncTempWithApplied = () => {
+    setTempFilters(appliedFilters);
   };
 
   return (
@@ -105,6 +151,8 @@ export function SearchFilterProvider({ children } : { children: ReactNode }) {
         historyList,
         setHistoryList,
         resetDismissedIds,
+        resetFilters,         
+        syncTempWithApplied, 
         toggleFavoriteStore
       }}
     >

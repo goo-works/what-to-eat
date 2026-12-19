@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useUI } from '@/contexts/UIContext'
 import { useAuth } from '@/contexts/AuthContext';
 import { useSearchFilters } from '@/contexts/SearchFilterContext'; 
@@ -22,6 +22,12 @@ export default function History() {
   const [activeTab, setActiveTab] = useState<'all' | 'yep' | 'nope'>('all');
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [selectedShop, setSelectedShop] = useState<Shop | null>(null);
+
+  useEffect(() => {
+
+    
+
+  },[activeTab])
 
   const displayShops = useMemo(() => {
 
@@ -60,7 +66,7 @@ export default function History() {
 
   const cardClick = (id: string) => {
   if (!id) return;
-  const foundShop = finalLikedShops.find((shop) => shop.id === id);
+  const foundShop = displayShops.find((shop) => shop.id === id);
   if (!foundShop) return;
 
   setSelectedShop(foundShop);
