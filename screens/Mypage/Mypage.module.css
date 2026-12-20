@@ -350,4 +350,6 @@
   height: 100px;
   height: auto;
   transform: rotate(-5deg);
+  user-select: none;
+  pointer-events: none;
 }

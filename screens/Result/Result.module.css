@@ -135,4 +135,6 @@
   width: 110px;
   height: 80px;
   height: auto;
+  user-select: none;
+  pointer-events: none;
 }
