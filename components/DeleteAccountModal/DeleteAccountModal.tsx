@@ -3,6 +3,7 @@
 import styles from '@/components/DeleteAccountModal/DeleteAccountModal.module.css'; 
 import { auth } from '@/lib/firebase';
 import { removeUser, removeAuthUser, removeCurrentUserId } from '@/utils/authStorage';
+import { removeHistoryList, removeLikedShop } from '@/utils/swipeStorage';
 import { 
   deleteUser, 
   onAuthStateChanged,
@@ -67,6 +68,8 @@ export default function DeleteAccountModal({ setIsOpen }: DeleteAccountModalProp
       removeUser();
       removeAuthUser();
       removeCurrentUserId();
+      removeLikedShop();
+      removeHistoryList();
 
       setIsOpen(false);
       window.location.reload();
