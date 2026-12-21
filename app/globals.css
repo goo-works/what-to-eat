@@ -308,6 +308,7 @@ button {
 }
 
 .mainContent {
+  height: 100vh;
   padding: 15px;
   z-index: 1000;
 }

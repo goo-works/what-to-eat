@@ -20,8 +20,7 @@ export default function ResultDetailModal({
   const [currentImageIdx, setCurrentImageIdx] = useState(0);
 
   const { isAuthenticated, setIsAuthModalOpen } = useAuth();
-  const { toggleFavoriteStore, historyList } = useSearchFilters();
-  const { finalLikedShops, setFinalLikedShops, setIsFavoriteShops } = useShops();
+  const { finalLikedShops, setFinalLikedShops, setIsFavoriteShops, historyList, toggleFavorite } = useShops();
 
   // モーダルを開くたびに1枚目の画像に戻す
   useEffect(() => {
@@ -50,16 +49,6 @@ export default function ResultDetailModal({
     }
   };
 
-  const handleFavoriteClick = () => {
-    toggleFavoriteStore(
-      shopData.id,
-      isAuthenticated,
-      () => setIsAuthModalOpen(true),
-      finalLikedShops,
-      setFinalLikedShops,
-      setIsFavoriteShops
-    );
-  };
 
   const features: string[] = [];
   if (shopData.category) features.push(shopData.category);
@@ -93,7 +82,7 @@ export default function ResultDetailModal({
             className={`${styles.iconBtn} ${styles.rightBtn} ${latestShop.favorite ? styles.favoriteActive : ''}`}
             type="button"
             aria-label="お気に入り"
-            onClick={handleFavoriteClick}
+            onClick={() => toggleFavorite(shopData.id)}
           >
             <svg
               xmlns="http://w3.org"
