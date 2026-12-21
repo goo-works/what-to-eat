@@ -24,7 +24,6 @@ export default function Swipe({ onFinish }: SwipeProps) {
   const { shops, finalLikedShops, setFinalLikedShops, setHistoryList } = useShops();
   const { appliedFilters, dismissedIds, setDismissedIds } = useSearchFilters();
   const [showDetail, setShowDetail] = useState<boolean>(false); 
-  const [nopeRef, setNopeRef] = useState<HTMLButtonElement | null>(null);
   const { isFinished, setIsFinished } = useScreen();
 
   const [swipeDirection, setSwipeDirection] = useState<'left' | 'right' | 'center' | null>(null);
@@ -33,7 +32,7 @@ export default function Swipe({ onFinish }: SwipeProps) {
   const dragX = useMotionValue(0); 
   const cardRotate = useTransform(dragX, [-200, 200], [-15, 15]);
 
-  const { showAllTooltips, setShowAllTooltips } = useUI(); 
+  const { showAllTooltips } = useUI(); 
 
   const optionFilteredShops = useMemo(() => {
     return shops.filter((shop) => {
@@ -122,7 +121,7 @@ export default function Swipe({ onFinish }: SwipeProps) {
     setSwipeDirection('center');
 
     //すでにすワイプ済みに追加する
-    setDismissedIds((prev) => [...prev, shopId]);
+    setDismissedIds((prev) => [...prev, shopId]); 
 
     //最後のお店だった時
     if (remainingShops.length === 1 || totalSwipedCount >= SWIPE_LIMIT) {
@@ -142,9 +141,9 @@ export default function Swipe({ onFinish }: SwipeProps) {
       }, 1000);
     }
 
-  setTimeout(() => {
-    isAnimatingRef.current = false;
-  }, 50);
+    setTimeout(() => {
+      isAnimatingRef.current = false;
+    }, 50);
 
   };
 

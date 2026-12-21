@@ -76,6 +76,7 @@
 .iconBtn svg {
   width: 22px;
   height: 22px;
+  padding: 2px;
 }
 
 .favoriteActive {
@@ -160,16 +161,13 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 10px;
-  background-color: #fff5f0;
-  border-radius: 8px;
+  padding: 4px;
   font-size: var(--fs-08);
   font-weight: bold;
   color: var(--color-primary);
 }
 
 .summaryBadge.metaInfo {
-  background-color: #f4f4f5;
   color: var(--color-text-dark);
   font-weight: 500;
 }
