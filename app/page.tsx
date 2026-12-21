@@ -13,13 +13,11 @@ import AccountSetting from '@/screens/Mypage/AccountSetting';
 import Terms from '@/screens/Mypage/Terms';
 import PrivacyPolicy from '@/screens/Mypage/PrivacyPolicy';
 import '@/app/globals.css'
+import { removeLikedShop, removeHistoryList, removeFavoriteShops } from '@/utils/swipeStorage'
 
 export default function App() {
 
-  //カスタムフックで呼び出し
   const { startSearch, setFinalLikedShops } = useShops();
-
-  //画面の種類
   const { screen, setScreen, isFinished, setIsFinished, currentLoadingType, setCurrentLoadingType } = useScreen();
 
   const handleStart = async () => {
@@ -64,6 +62,7 @@ export default function App() {
 
   return (
     <div className='container'>
+
 
         {/* ローディング */}
         {screen === 'loading' && <Loading status={currentLoadingType} />}

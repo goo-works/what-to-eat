@@ -32,7 +32,6 @@ type ErrorResponse = {
 // 成功か失敗のどちらかが入る汎用的な型
 export type ApiResponse<T> = SuccessResponse<T> | ErrorResponse;
 
-
 export type Screen = 'start' | 'loading' | 'search' | 'result' | 'history' | 'mypage' | 'account' | 'terms' | 'privacy' ;
 
 export type LoadingType = 'search' | 'match' 
@@ -43,9 +42,7 @@ export type User = {
 }
 
 export const INITIAL_USER_CONFIG: User = {
-  userId: (typeof window !== 'undefined' && window.crypto?.randomUUID)
-    ? window.crypto.randomUUID().slice(0, 8)
-    : Math.random().toString(36).substring(2, 10),
+  userId: crypto.randomUUID(),
   email: ""
 }
 

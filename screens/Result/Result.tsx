@@ -13,31 +13,18 @@ import type { Shop } from '@/types';
 
 export default function Result() {
   
-  const { finalLikedShops, setFinalLikedShops, setIsFavoriteShops } = useShops();
+  const { finalLikedShops, toggleFavorite } = useShops();
   const { isAuthenticated, setIsAuthModalOpen } = useAuth();
-  const { toggleFavoriteStore } = useSearchFilters(); 
   const [activeTab, setActiveTab] = useState<'all' | 'favorite'>('all');
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [selectedShop, setSelectedShop] = useState<Shop | null>(null);
   const {toSearch } = useScreen();
 
-  const displayShops = activeTab === 'all' 
-    ? finalLikedShops 
-    : finalLikedShops.filter(shop => shop.favorite);
+  const displayShops = activeTab === 'all' ? finalLikedShops : finalLikedShops.filter(shop => shop.favorite);
 
   const handleButtonClick = (e: React.MouseEvent, shopId: string) => {
     e.stopPropagation();
-
-    console.log(displayShops)
-
-    toggleFavoriteStore(
-      shopId,
-      isAuthenticated,
-      () => setIsAuthModalOpen(true),
-      finalLikedShops,
-      setFinalLikedShops,
-      setIsFavoriteShops
-    );
+    toggleFavorite(shopId);
   };
 
   const cardClick = (id: string) => {

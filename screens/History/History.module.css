@@ -90,7 +90,7 @@
 .listWrapper {
   position: relative;
   width: 100%;
-  aspect-ratio: 200 / 190;
+  aspect-ratio: 200 / 155;
   padding: 10px;
   background-color: var(--color-tab-bg);
   border-radius: 10px;
@@ -98,6 +98,7 @@
   box-sizing: border-box;
   overflow-y: scroll;
 }
+
 
 .listWrapper::-webkit-scrollbar {
   display: none;
@@ -212,15 +213,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 164px;
-  height: 48px;
-  margin: 30px auto;
+  width: 124px;
+  height: 42px;
+  margin: 16px auto;
   background-color: var(--color-primary);
   color: var(--color-text-white);
   border: none;
   outline: none;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: var(--fs-08);
   font-weight: 600;
   box-shadow: 0 4px 12px rgba(255, 107, 0, 0.2);
   cursor: pointer;

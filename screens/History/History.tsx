@@ -13,21 +13,13 @@ import type { Shop } from '@/types';
 
 export default function History() {
 
-  const { finalLikedShops, setFinalLikedShops, setIsFavoriteShops } = useShops();
+  const { finalLikedShops, setFinalLikedShops, setIsFavoriteShops, toggleFavorite, historyList, setHistoryList, historyReset } = useShops();
 
   const { isAuthenticated, setIsAuthModalOpen } = useAuth();
-  const { toggleFavoriteStore } = useSearchFilters(); 
-  const { historyList, setHistoryList } = useSearchFilters();
   const { formatDate } = useUI();
   const [activeTab, setActiveTab] = useState<'all' | 'yep' | 'nope'>('all');
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [selectedShop, setSelectedShop] = useState<Shop | null>(null);
-
-  useEffect(() => {
-
-    
-
-  },[activeTab])
 
   const displayShops = useMemo(() => {
 
@@ -53,16 +45,9 @@ export default function History() {
 
   const handleButtonClick = (e: React.MouseEvent, shopId: string) => {
     e.stopPropagation();
-
-    toggleFavoriteStore(
-      shopId,
-      isAuthenticated,
-      () => setIsAuthModalOpen(true),
-      finalLikedShops,
-      setFinalLikedShops,
-      setIsFavoriteShops
-    );
+    toggleFavorite(shopId);
   };
+
 
   const cardClick = (id: string) => {
   if (!id) return;
@@ -137,7 +122,10 @@ export default function History() {
               )}
             </div>
           </div>
-          
+
+          <button className={styles.frontButton} onClick={historyReset}>
+            履歴を削除
+          </button>
 
         </div>
       </div>

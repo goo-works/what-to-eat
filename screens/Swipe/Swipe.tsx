@@ -21,8 +21,8 @@ type SwipeProps = {
 
 export default function Swipe({ onFinish }: SwipeProps) {
 
-  const { shops, finalLikedShops, setFinalLikedShops } = useShops();
-  const { appliedFilters, dismissedIds, setDismissedIds, setHistoryList } = useSearchFilters();
+  const { shops, finalLikedShops, setFinalLikedShops, setHistoryList } = useShops();
+  const { appliedFilters, dismissedIds, setDismissedIds } = useSearchFilters();
   const [showDetail, setShowDetail] = useState<boolean>(false); 
   const [nopeRef, setNopeRef] = useState<HTMLButtonElement | null>(null);
   const { isFinished, setIsFinished } = useScreen();

@@ -1,20 +1,23 @@
 "use client";
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import type { Shop } from '@/types/index';
+import type { Shop, HistoryItem } from '@/types/index';
 import { MOCK_SHOPS } from '@/utils/mockData';
-import { getLikedShop, getFavoriteShops } from '@/utils/swipeStorage';
+import { getLikedShop, getFavoriteShops, removeLikedShop, removeHistoryList, removeFavoriteShops } from '@/utils/swipeStorage';
 
-// 1. Contextの型定義（中身は現在のリターン値と同じ）
 type ShopsContextType = {
-  shops: Shop[];
-  setShops: React.Dispatch<React.SetStateAction<Shop[]>>;
-  finalLikedShops: Shop[];
-  setFinalLikedShops: React.Dispatch<React.SetStateAction<Shop[]>>;
-  favoriteShops: Shop[];
-  setIsFavoriteShops: React.Dispatch<React.SetStateAction<Shop[]>>;
+  shops: Shop[]; //全てのお店データ モックアップだったりfirebaseStoreに保存した内容
+  setShops: React.Dispatch<React.SetStateAction<Shop[]>>; //shopsの関数
+  finalLikedShops: Shop[];//いいねしたお店
+  setFinalLikedShops: React.Dispatch<React.SetStateAction<Shop[]>>;//finalLikedShopsの関数
+  favoriteShops: Shop[];//お気に入りのお店
+  setIsFavoriteShops: React.Dispatch<React.SetStateAction<Shop[]>>;//favoriteShopsお気に入りのお店
+  historyList: HistoryItem[];
+  setHistoryList: React.Dispatch<React.SetStateAction<HistoryItem[]>>;
   loading: boolean;
   error: string | null;
   startSearch: () => Promise<Shop[]>;
+  toggleFavorite: (id: string) => void; 
+  historyReset: () => void
 };
 
 const ShopsContext = createContext<ShopsContextType | undefined>(undefined);
@@ -25,10 +28,11 @@ export const ShopsProvider = ({ children }: { children: React.ReactNode }) => {
   const [shops, setShops] = useState<Shop[]>(MOCK_SHOPS);
   const [finalLikedShops, setFinalLikedShops] = useState<Shop[]>([]);
   const [favoriteShops, setIsFavoriteShops] = useState<Shop[]>([]);
+  const [historyList, setHistoryList] = useState<HistoryItem[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-    useEffect(() => {
+  useEffect(() => {
     const savedLiked = getLikedShop();
     if (savedLiked && savedLiked.length > 0) {
       setFinalLikedShops(savedLiked);
@@ -54,12 +58,51 @@ export const ShopsProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
+  const toggleFavorite = (id: string) => {
+
+    setFinalLikedShops((prev) =>
+      prev.map((shop) =>
+        shop.id === id ? { ...shop, favorite: !shop.favorite } : shop
+      )
+    );
+
+
+    setHistoryList((prev) => 
+     prev.map((item) => 
+      item.shop.id === id 
+      ?  {
+        ...item,
+        shop: {
+          ...item.shop,
+          favorite: !item.shop.favorite,
+        }
+      } : item
+    )
+    )
+
+    setShops((prev) => 
+      prev.map((shop) => 
+      shop.id === id ? { ...shop, favorite: !shop.favorite } : shop
+      )
+    )
+
+  }
+
+  const historyReset = () => {
+    removeLikedShop();
+    removeHistoryList();
+    removeFavoriteShops();
+  }
+
   return (
     <ShopsContext.Provider value={{
       shops, setShops,
       finalLikedShops, setFinalLikedShops,
       favoriteShops, setIsFavoriteShops,
-      loading, error, startSearch
+      historyList, setHistoryList,
+      loading, error, startSearch,
+      toggleFavorite,
+      historyReset
     }}>
       {children}
     </ShopsContext.Provider>
