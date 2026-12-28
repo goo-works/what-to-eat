@@ -221,7 +221,11 @@ export default function Swipe({ onFinish }: SwipeProps) {
                   距離やオプションを変更してください。
                 </h2>
                 <div className={styles.exceptionImg}>
-                  <img src="/assets/cry-icon.svg" alt="error" />
+                  <img src="/assets/cry-icon.svg" 
+                  draggable={false}
+                  onContextMenu={(e) => e.preventDefault()}
+                  onMouseDown={(e) => e.preventDefault()}
+                  alt="error" />
                 </div>
               </div>
               </>

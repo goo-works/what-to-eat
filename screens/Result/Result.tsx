@@ -114,7 +114,11 @@ export default function Result() {
       )}
 
       <div className={styles.illustTop}>
-        <img src="/assets/illust/illust01.png" alt="" />
+        <img src="/assets/illust/illust01.png"
+        draggable={false}
+        onContextMenu={(e) => e.preventDefault()}
+        onMouseDown={(e) => e.preventDefault()}
+        alt="" />
       </div>
     </div>
   );

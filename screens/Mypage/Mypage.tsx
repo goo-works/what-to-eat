@@ -97,7 +97,11 @@ export default function Mypage() {
       <BottomNavBar />
 
       <div className={styles.illustTop}>
-        <img src="/assets/illust/illust05.png" alt="" />
+        <img src="/assets/illust/illust05.png" 
+        draggable={false}
+        onContextMenu={(e) => e.preventDefault()}
+        onMouseDown={(e) => e.preventDefault()}
+        alt="" />
       </div>
 
     </div>

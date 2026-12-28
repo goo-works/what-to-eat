@@ -81,7 +81,12 @@ export function Header({ color = "white", button = "display", backButton = false
             //setIsMenuOpenをtrueにできるようにする
             onClick={handleOpenOptions}
           >
-            <img src='/assets/option-icon.svg' alt="設定" width="32" height="32" />
+            <img 
+            src='/assets/option-icon.svg' alt="設定" width="32" height="32"
+            draggable={false}
+            onContextMenu={(e) => e.preventDefault()}
+            onMouseDown={(e) => e.preventDefault()}
+            />
             <span>OPTION</span>
           </button>
   

@@ -18,6 +18,8 @@ export function Card( {shop, cardClick, handleButtonClick, date} : CardProps) {
           src={Array.isArray(shop.image) ? shop.image[0] : shop.image}
           alt={shop.name}
           draggable={false}
+          onContextMenu={(e) => e.preventDefault()}
+          onMouseDown={(e) => e.preventDefault()}
         />
         <span className="date">{date}</span>
       </div>

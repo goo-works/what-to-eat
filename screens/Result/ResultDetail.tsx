@@ -108,6 +108,9 @@ export default function ResultDetailModal({
                 src={displayImage}
                 alt={shopData.name || "店舗画像"}
                 className={styles.detailImage}
+                draggable={false}
+                onContextMenu={(e) => e.preventDefault()}
+                onMouseDown={(e) => e.preventDefault()}
               />
 
               {images.length > 1 && (

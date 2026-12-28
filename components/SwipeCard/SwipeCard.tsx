@@ -81,6 +81,8 @@ export function SwipeCard({
           alt={shop.name}
           className={styles.mainImage}
           draggable={false}
+          onContextMenu={(e) => e.preventDefault()}
+          onMouseDown={(e) => e.preventDefault()}
           decoding="async" 
         />
 

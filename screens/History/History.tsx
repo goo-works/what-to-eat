@@ -139,7 +139,11 @@ export default function History() {
       
 
       <div className={styles.illustTop}>
-        <img src="/assets/illust/illust03.png" alt="" />
+        <img src="/assets/illust/illust03.png" 
+        draggable={false}
+        onContextMenu={(e) => e.preventDefault()}
+        onMouseDown={(e) => e.preventDefault()}
+        alt="" />
       </div>
 
     </div>

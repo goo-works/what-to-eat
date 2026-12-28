@@ -13,7 +13,6 @@ import AccountSetting from '@/screens/Mypage/AccountSetting';
 import Terms from '@/screens/Mypage/Terms';
 import PrivacyPolicy from '@/screens/Mypage/PrivacyPolicy';
 import '@/app/globals.css'
-import { removeLikedShop, removeHistoryList, removeFavoriteShops } from '@/utils/swipeStorage'
 
 export default function App() {
 
