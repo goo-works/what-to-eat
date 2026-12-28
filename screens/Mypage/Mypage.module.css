@@ -350,6 +350,8 @@
   height: 100px;
   height: auto;
   transform: rotate(-5deg);
-  user-select: none;
   pointer-events: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
 }
