@@ -16,7 +16,7 @@
   flex-direction: column;
   width: 100%;
   max-width: calc(var(--contentWidth, 100%) - 2px);
-  max-height: 100%; /* ★はみ出し防止：親のpadding内にピッタリ収まる */
+  max-height: 100%; 
   background-color: var(--color-white);
   border-radius: 10px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);

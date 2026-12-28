@@ -13,9 +13,8 @@ import DeleteAccountModal from '@/components/DeleteAccountModal/DeleteAccountMod
 
 export default function AccountSetting() {
   const { setScreen } = useScreen();
-  const { isAuthenticated, user, logout, setIsAuthModalOpen } = useAuth();
+  const { user } = useAuth();
   const [isOpen, setIsOpen] = useState<boolean>(false)
-
 
   const MenuMap: menuType[] = [
     {
@@ -25,7 +24,6 @@ export default function AccountSetting() {
       action: () => {setIsOpen(true)}
     }
   ]
-
 
   return(
      <div className={styles.root}>

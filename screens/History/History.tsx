@@ -1,68 +1,26 @@
-import { useEffect, useMemo, useState } from "react";
-import { useUI } from '@/contexts/UIContext'
-import { useAuth } from '@/contexts/AuthContext';
-import { useSearchFilters } from '@/contexts/SearchFilterContext'; 
-import { useShops } from '@/contexts/ShopsContext';
 import { BottomNavBar } from "@/components/BottomNavBar/BottomNavBar";
 import { Header } from '@/components/Header/Header';
 import styles from '@/screens/History/History.module.css'; 
 import ResultDetailModal from '@/screens/Result/ResultDetail';
 import { Title } from "@/components/Title/Title";
 import { Card } from '@/components/Card/Card';
-import type { Shop } from '@/types';
+import { useHistory } from "@/hooks/useHistory";
 
 export default function History() {
 
-  const { finalLikedShops, setFinalLikedShops, setIsFavoriteShops, toggleFavorite, historyList, setHistoryList, historyReset } = useShops();
-
-  const { isAuthenticated, setIsAuthModalOpen } = useAuth();
-  const { formatDate } = useUI();
-  const [activeTab, setActiveTab] = useState<'all' | 'yep' | 'nope'>('all');
-  const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [selectedShop, setSelectedShop] = useState<Shop | null>(null);
-
-  const displayShops = useMemo(() => {
-
-    let shops: Shop[] = [];
-
-    switch (activeTab) {
-      case 'all':
-        shops = historyList.map((item) => item.shop)
-        break;
-      case 'yep':
-        shops = historyList.filter((item) => item.direction === "right" ).map((item) => item.shop)
-        break;
-      case 'nope':
-        shops =  historyList.filter((item) => item.direction === "left" ).map((item) => item.shop)
-        break;
-      default:
-      return [];
-    }
-
-    return shops.filter((item, index, self) => self.findIndex(t => t.id === item.id) === index)
-
-  },[historyList, activeTab])
-
-  const handleButtonClick = (e: React.MouseEvent, shopId: string) => {
-    e.stopPropagation();
-    toggleFavorite(shopId);
-  };
-
-
-  const cardClick = (id: string) => {
-  if (!id) return;
-  const foundShop = displayShops.find((shop) => shop.id === id);
-  if (!foundShop) return;
-
-  setSelectedShop(foundShop);
-  setIsOpen(true);
-};
-
-  const stringToNumber = {
-    'all': 0,
-    'yep': 1,
-    'nope': 2,
-  }
+  const {
+    activeTab,
+    setActiveTab,
+    historyList,
+    displayShops,
+    handleButtonClick,
+    cardClick,
+    historyReset,
+    isOpen,
+    setIsOpen,
+    selectedShop,
+    stringToNumber
+  } = useHistory();
 
   return (
     <div className={styles.root}>

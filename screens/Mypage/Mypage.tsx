@@ -10,14 +10,13 @@ import MenuList from '@/components/MenuList/MenuList';
 
 
 export default function Mypage() {
-  const { isAuthenticated, user, logout, setIsAuthModalOpen } = useAuth();
+  const { isAuthenticated, user, logout } = useAuth();
   const { setScreen } = useScreen();
 
   const logoutAction = () => {
     logout();
     setScreen("start")
   }
-
 
   const MenuMap: menuType[] = [
     {

@@ -1,40 +1,24 @@
-import { useState } from 'react';
-import { useAuth } from '@/contexts/AuthContext';
-import { useSearchFilters } from '@/contexts/SearchFilterContext'; 
-import { useShops } from '@/contexts/ShopsContext';
 import { Header } from '@/components/Header/Header';
 import { BottomNavBar } from '@/components/BottomNavBar/BottomNavBar';
 import styles from '@/screens/Result/Result.module.css'; 
 import ResultDetailModal from '@/screens/Result/ResultDetail';
 import { Card } from '@/components/Card/Card';
 import { Title } from '@/components/Title/Title';
-import { useScreen } from '@/contexts/ScreenContext';
-import type { Shop } from '@/types';
+import { useResult } from '@/hooks/useResult';
 
 export default function Result() {
   
-  const { finalLikedShops, toggleFavorite } = useShops();
-  const { isAuthenticated, setIsAuthModalOpen } = useAuth();
-  const [activeTab, setActiveTab] = useState<'all' | 'favorite'>('all');
-  const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [selectedShop, setSelectedShop] = useState<Shop | null>(null);
-  const {toSearch } = useScreen();
-
-  const displayShops = activeTab === 'all' ? finalLikedShops : finalLikedShops.filter(shop => shop.favorite);
-
-  const handleButtonClick = (e: React.MouseEvent, shopId: string) => {
-    e.stopPropagation();
-    toggleFavorite(shopId);
-  };
-
-  const cardClick = (id: string) => {
-    if (!id) return;
-    const foundShop = finalLikedShops.find((shop) => shop.id === id);
-    if (!foundShop) return;
-
-    setSelectedShop(foundShop);
-    setIsOpen(true);
-  };
+  const {
+    activeTab, 
+    setActiveTab,
+    displayShops,
+    handleButtonClick,
+    cardClick,
+    toSearch,
+    isOpen,
+    setIsOpen,
+    selectedShop,
+  } = useResult();
 
 
   return (
