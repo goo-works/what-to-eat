@@ -186,13 +186,6 @@ function EmailLoginForm({ onClose }: EmailLoginFormProps) {
         {isLoginSubmitting || loading ? "ログイン中..." : "ログイン"}
       </button>
 
-      <button
-        type="button"
-        onClick={toggleMode}
-        className={styles.toggleLink}
-      >
-        パスワードを忘れた方はこちら
-      </button>
 
       <div className={styles.divider}>
         <div className={styles.dividerLine}></div>
@@ -202,13 +195,13 @@ function EmailLoginForm({ onClose }: EmailLoginFormProps) {
 
       <button
         type="button"
-        disabled={isLoginSubmitting || loading}
         onClick={handleGoogleSignup}
         className={styles.googleButton}
+        disabled={isLoginSubmitting || loading}
       >
         <svg
           className={styles.googleIcon}
-          xmlns="http://w3.org" 
+          xmlns="http://w3.org"
           viewBox="0 0 48 48"
         >
           <path
@@ -230,6 +223,16 @@ function EmailLoginForm({ onClose }: EmailLoginFormProps) {
         </svg>
         <span>Googleアカウントでサインイン</span>
       </button>
+
+      <button
+        type="button"
+        onClick={toggleMode}
+        className={styles.toggleLink}
+      >
+        パスワードを忘れた方はこちら
+      </button>
+
+      
     </form>
   );
 }

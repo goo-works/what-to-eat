@@ -229,7 +229,6 @@ export default function Swipe({ onFinish }: SwipeProps) {
 
           </>
 
-
           {remainingShops.length !== 0 && (
 
             <>
