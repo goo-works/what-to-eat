@@ -2,10 +2,9 @@
   z-index: 90;
   width: 100%;
   padding: 12px 0;
+  border-top: 1px solid var(--color-tab-bg);
+  border-bottom: 1px solid var(--color-tab-bg);
   background-color: var(--color-white);
-  border: 1px solid var(--color-tab-bg);
-  border-left: none;
-  border-right: none;
 }
 
 .tabs {
@@ -26,18 +25,18 @@
 
 .tabItem {
   padding: 8px 12px;
+  border: none;
+  border-radius: 999px;
   background-color: var(--color-tab-bg);
   color: var(--color-text-gray);
   font-size: var(--fs-08);
-  font-weight: bold;
-  border-radius: 999px;
-  border: none;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .tabItem:global(.active) {
   background-color: var(--color-primary);
-  color: var(--color-white);
-  border-color: var(--color-primary);
+  color: var(--color-text-white);
 }
+

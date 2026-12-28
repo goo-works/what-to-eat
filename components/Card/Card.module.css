@@ -1,65 +1,63 @@
-
 .shopCard {
   display: flex;
-  background-color: var(--color-white, white);
-  border-radius: 12px;
-  box-shadow: 0 0px 10px rgba(0, 0, 0, 0.08);
-  overflow: hidden;
-  height: 116px;
   align-items: stretch;
+  height: 116px;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--color-white);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
 }
 
 .shopImage {
   position: relative;
+  flex-shrink: 0;
   width: 40%;
   height: 100%;
-  flex-shrink: 0;
 }
 
 .shopImage::after {
   content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
   display: inline-block;
   width: 100%;
   height: 100%;
   background: transparent;
-  position: absolute;
-  top: 0;
-  left: 0;
 }
 
 .shopImage img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
 .shopInfo {
-  width: 60%;
-  padding: 12px;
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-sizing: border-box;
-  position: relative;
+  width: 60%;
+  padding: 12px;
 }
 
 .shopInfo h3 {
-  font-size: 0.9rem;
-  font-weight: bold;
-  line-height: 1.35;
-  margin: 0;
   display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-text-dark);
+  font-size: var(--fs-09);
+  font-weight: 700;
+  line-height: var(--lh-140);
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-  overflow: hidden;
-  color: #222;
 }
 
 .optionIcon {
   width: auto;
   height: 14px;
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
 }
 
 .metaGroup {
@@ -72,28 +70,26 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.75rem;
-  line-height: 1.2;
-  color: #636e72;
+  color: var(--color-text-gray);
+  font-size: var(--fs-07);
+  line-height: var(--lh-120);
 }
 
 .favoriteButton {
   position: absolute;
   right: 12px;
   bottom: 12px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #b2bec3;
   width: 28px;
   height: 28px;
-  border: 1px solid #b2bec3;
-  border-radius: 999px;
   padding: 6px;
+  border: 1px solid var(--color-text-muted);
+  border-radius: 999px;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
 }
 
 .favoriteButton svg {
@@ -104,6 +100,7 @@
 }
 
 .favoriteButton.active {
+  border-color: var(--color-primary);
   color: var(--color-primary);
 }
 
@@ -113,27 +110,27 @@
 
 .frontButton {
   position: relative;
-  background: var(--color-primary);
-  width: 164px;
-  height: 48px;
-  color: var(--color-text-white);
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  outline: none;
+  width: 164px;
+  height: 48px;
+  margin: 20px auto;
   border: none;
   border-radius: 999px;
-  font-weight: 500;
+  background-color: var(--color-primary);
   box-shadow: 0 0 4px rgba(230, 230, 230, 0.2);
+  color: var(--color-text-white);
+  font-weight: 500;
+  outline: none;
   cursor: pointer;
-  z-index: 2;
-  margin: 20px auto;
   user-select: none;
-  transition: background 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .frontButton:hover {
-  background: var(--color-primary);
+  background-color: var(--color-primary-hover);
 }
 
 .frontButton:active {
@@ -144,55 +141,51 @@
   position: absolute;
   top: 6px;
   left: 6px;
-  padding: 4px 10px;
-  font-size: 0.6rem;
-  color: var(--color-white);
-  background: var(--color-yellow);
+  padding: 4px var(--gap-02);
   border-radius: 999px;
+  background-color: var(--color-yellow);
+  color: var(--color-text-white);
+  font-size: var(--fs-06);
 }
 
 .shopOpen.isOpen {
-  background: var(--color-green);
+  background-color: var(--color-green);
 }
 
-/* ==========================================
-   詳細画面用スタイル (今後のコンポーネント用)
-   ========================================== */
 .detailContainer {
-  width: 100%;
-  max-width: 400px;
-  margin: 0 auto;
-  background-color: var(--color-white);
-  font-family: sans-serif;
   position: relative;
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: var(--contentWidth);
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--color-white);
 }
 
 .detailHeader {
   position: absolute;
-  top: 15px;
-  left: 0;
+  top: var(--gap-03);
   right: 0;
+  left: 0;
   z-index: 10;
   display: flex;
   justify-content: space-between;
-  padding: 0 15px;
+  padding: 0 var(--gap-03);
 }
 
 .iconBtn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.9);
-  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #2d3436;
-  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  color: var(--color-text-dark);
+  cursor: pointer;
 }
 
 .iconBtn:global(.favorite-active) {
@@ -200,9 +193,9 @@
 }
 
 .detailImageWrapper {
+  position: relative;
   width: 100%;
   height: 240px;
-  position: relative;
 }
 
 .detailImage {
@@ -215,9 +208,9 @@
   position: absolute;
   bottom: 12px;
   left: 50%;
-  transform: translateX(-50%);
   display: flex;
   gap: 6px;
+  transform: translateX(-50%);
 }
 
 .dot {
@@ -228,72 +221,73 @@
 }
 
 .dot:global(.active) {
-  background-color: var(--color-white, #ffffff);
   width: 16px;
   border-radius: 3px;
+  background-color: var(--color-white);
 }
 
 .detailContent {
-  padding: 20px;
-  flex-grow: 1;
   display: flex;
+  flex-grow: 1;
   flex-direction: column;
+  padding: 20px;
 }
 
 .shopTitle {
-  font-size: 1.4rem;
-  font-weight: bold;
-  margin: 0 0 10px 0;
-  color: #2d3436;
+  margin: 0 0 var(--gap-02);
+  color: var(--color-text-dark);
+  font-size: var(--fs-14);
+  font-weight: 700;
 }
 
 .shopSummary {
-  margin-bottom: 15px;
+  margin-bottom: var(--gap-03);
 }
 
 .summaryRow {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.9rem;
+  font-size: var(--fs-09);
 }
 
 .ratingScore {
-  font-weight: bold;
-  color: #fab1a0;
+  color: var(--color-yellow);
+  font-weight: 700;
 }
 
 .reviewCount {
-  color: #b2bec3;
-  font-size: 0.8rem;
+  color: var(--color-text-gray);
+  font-size: var(--fs-08);
 }
 
 .metaInfo {
-  margin-top: 4px;
-  color: #636e72;
   gap: 12px;
+  margin-top: 4px;
+  color: var(--color-text-gray);
 }
 
 .tagContainer {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 15px;
+  margin-bottom: var(--gap-03);
 }
 
 .categoryTag {
-  font-size: 0.75rem;
-  padding: 4px 10px;
-  border-radius: 15px;
-  background-color: #ffeaa7;
+  padding: 4px var(--gap-02);
+  border-radius: 999px;
+  background-color: var(--color-tab-bg);
+  color: var(--color-text-dark);
+  font-size: var(--fs-07);
   font-weight: 500;
 }
 
 .shopDescription {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: #2d3436;
-  margin: 0 0 20px 0;
+  margin: 0 0 20px;
+  color: var(--color-text-dark);
+  font-size: var(--fs-09);
+  line-height: var(--lh-160);
 }
 
 .infoList {
@@ -301,19 +295,19 @@
   flex-direction: column;
   gap: 12px;
   margin-bottom: 30px;
-  border-top: 1px solid #f1f2f6;
-  padding-top: 15px;
+  padding-top: var(--gap-03);
+  border-top: 1px solid var(--color-tab-bg);
 }
 
 .infoItem {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--gap-02);
 }
 
 .infoIcon {
-  font-size: 1.1rem;
   margin-top: 2px;
+  font-size: var(--fs-10);
 }
 
 .infoText {
@@ -322,69 +316,66 @@
 }
 
 .infoLabel {
-  font-size: 0.75rem;
-  color: #b2bec3;
+  color: var(--color-text-gray);
+  font-size: var(--fs-07);
 }
 
 .infoValue {
-  font-size: 0.9rem;
-  color: #2d3436;
   margin-top: 2px;
+  color: var(--color-text-dark);
+  font-size: var(--fs-09);
 }
 
-/* 既存の .tabContainer を上書き、または追加 */
 .tabContainer {
   position: relative;
   display: flex;
-  width: 100%; /* 必要に応じてサイズ変更（例: 100% などでもOK） */
-  margin: 16px auto; /* 中央寄せ */
+  width: 100%;
+  margin: 16px auto;
   padding: 2px;
-  background-color: #f4f4f5; /* 土台の薄いグレー（iOS風） */
-  border-radius: 9999px; /* カプセル型 */
   overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--color-tab-bg);
 }
 
-/* 💡 新しく追加：スライドする黒い背景 */
 .slider {
   position: absolute;
   top: 2px;
-  left: 2px;
   bottom: 2px;
-  width: calc(50% - 2px); /* 2択なので50%（パディング分の2pxを引く） */
-  background-color: var(--color-gray); /* 濃い黒（最初の画像のボタン色） */
-  border-radius: 9999px;
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1); /* iOSっぽい滑らかな加速・減速 */
+  left: 2px;
   z-index: 1;
+  width: calc(50% - 2px);
+  border-radius: 999px;
+  background-color: var(--color-gray);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* 既存の .tabButton を上書き */
 .tabButton {
   position: relative;
-  flex: 1; /* 幅を均等にする */
+  z-index: 2;
+  flex: 1;
   padding: 8px 0;
-  font-size: 14px;
-  font-weight: 500;
-  color: #71717a; /* 選択されていない時の文字色 */
-  background: transparent;
   border: none;
-  cursor: pointer;
+  background: transparent;
+  color: var(--color-text-gray);
+  font-size: var(--fs-09);
+  font-weight: 500;
   outline: none;
-  z-index: 2; /* スライダー（黒背景）より上に重ねて文字を読ませる */
+  cursor: pointer;
   transition: color 0.25s ease;
 }
 
-/* 既存の .tabButton.active を上書き */
 .tabButton.active {
-  color: #ffffff; /* 黒背景の上に来るので白文字に */
+  color: var(--color-text-white);
 }
 
 .date {
   position: absolute;
   bottom: 6px;
   left: 6px;
-  color: var(--color-white);
+  z-index: 3;
+  color: var(--color-text-white);
   font-size: var(--fs-06);
   font-weight: 500;
   text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
-  z-index: 3;
 }
+

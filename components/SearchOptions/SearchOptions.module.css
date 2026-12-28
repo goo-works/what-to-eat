@@ -16,10 +16,10 @@
   width: 100%;
   height: 100%;
   margin: 30px auto;
-  background-color: var(--color-white);
-  border-radius: 10px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   overflow: hidden;
+  border-radius: 10px;
+  background-color: var(--color-white);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
 .header {
@@ -35,14 +35,14 @@
   margin: 0;
   color: var(--color-text-dark);
   font-size: var(--fs-10);
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .closeButton {
   position: absolute;
   right: 16px;
-  background: none;
   border: none;
+  background: none;
   color: var(--color-text-gray);
   font-size: var(--fs-12);
   cursor: pointer;
@@ -69,10 +69,10 @@
 .title {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--gap-01);
   color: var(--color-text-dark);
   font-size: var(--fs-10);
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .title svg {
@@ -83,21 +83,21 @@
 .subTitle {
   color: var(--color-text-gray);
   font-size: var(--fs-08);
-  font-weight: normal;
+  font-weight: 400;
 }
 
 .resetLinkOuter {
-  margin-bottom: 10px;
+  margin-bottom: var(--gap-02);
   text-align: right;
 }
 
 .resetLink {
-  background: none;
   border: none;
+  background: none;
   color: var(--color-primary);
   font-size: var(--fs-08);
-  cursor: pointer;
   text-align: right;
+  cursor: pointer;
 }
 
 .sliderWrapper {
@@ -106,13 +106,13 @@
 
 .sliderCurrent {
   margin-bottom: 8px;
-  text-align: right;
   font-size: var(--fs-08);
+  text-align: right;
 }
 
 .sliderCurrent span {
   font-size: var(--fs-08);
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .slider {
@@ -144,7 +144,7 @@
 }
 
 .toggleDesc {
-  margin: 0 0 24px 0;
+  margin: 0 0 24px;
   color: var(--color-text-muted);
   font-size: var(--fs-07);
 }
@@ -164,26 +164,23 @@
 
 .toggleSlider {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: var(--color-text-muted);
+  inset: 0;
   border-radius: 999px;
-  transition: .2s;
+  background-color: var(--color-text-muted);
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .toggleSlider::before {
+  content: "";
   position: absolute;
   bottom: 3px;
   left: 3px;
   width: 18px;
   height: 18px;
-  background-color: var(--color-white);
   border-radius: 999px;
-  transition: .2s;
-  content: "";
+  background-color: var(--color-white);
+  transition: transform 0.2s ease;
 }
 
 .toggleSwitch input:checked + .toggleSlider {
@@ -205,27 +202,23 @@
   grid-template-columns: repeat(2, 1fr);
 }
 
-.gridButtons.col3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-
 .gridButton {
   padding: 10px 4px;
-  background-color: #f8f8f8;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
+  background-color: var(--color-bg-light);
   color: var(--color-text-gray);
   font-size: var(--fs-07);
-  cursor: pointer;
   text-align: center;
-  transition: background 0.1s;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .gridButton.active {
-  background-color: var(--color-primary);
   border-color: var(--color-primary);
-  color: var(--color-white);
-  font-weight: bold;
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+  font-weight: 700;
 }
 
 .checkboxGroup {
@@ -239,8 +232,8 @@
   display: flex;
   align-items: center;
   gap: var(--gap-02);
-  color: #444;
-  font-size: 13px;
+  color: var(--color-text-dark);
+  font-size: var(--fs-08);
   cursor: pointer;
 }
 
@@ -259,12 +252,12 @@
 .submitButton {
   width: 100%;
   padding: 14px;
-  background-color: var(--color-primary);
   border: none;
-  border-radius: 24px;
-  color: var(--color-white);
-  font-size: 14px;
-  font-weight: bold;
-  box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  box-shadow: 0 4px 10px hsla(20, 100%, 60%, 0.25);
+  color: var(--color-text-white);
+  font-size: var(--fs-09);
+  font-weight: 700;
   cursor: pointer;
 }

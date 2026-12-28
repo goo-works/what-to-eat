@@ -1,25 +1,26 @@
 .root {
-  background: var(--color-white);
   height: 100%;
+  background-color: var(--color-white);
 }
+
 .accountCard {
   position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
-  background: var(--color-primary);
-  border-radius: 20px;
-  aspect-ratio: 300 / 100;
+  margin-bottom: 16px;
   padding: 28px 24px;
   overflow: hidden;
+  aspect-ratio: 300 / 100;
+  border-radius: 20px;
+  background-color: var(--color-primary);
+  box-shadow: 0 10px 24px hsla(20, 100%, 60%, 0.25);
   color: var(--color-text-white);
-  box-shadow: 0 10px 24px rgba(240, 94, 22, 0.2);
-  margin-bottom: 16px;
-  z-index: 2;
 }
 
 .text {
-  font-size: var(--fs-08);
-  color: var(--color-text-gray);
-  line-height: var(--lh-160);
   margin-top: 0;
+  color: var(--color-text-gray);
+  font-size: var(--fs-08);
+  line-height: var(--lh-160);
 }

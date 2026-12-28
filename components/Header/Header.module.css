@@ -4,27 +4,25 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: calc(var(--contentWidth) - 2px);
   width: 100%;
   min-height: 56px;
-  padding: 10px 15px;
+  padding: var(--gap-02) var(--gap-03);
   background-color: var(--color-white);
-  box-sizing: border-box;
 }
 
 .logo {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
   justify-content: center;
+  transform: translate(-50%, -50%);
   cursor: pointer;
 }
 
 .logo.left {
-  left: 15px;
+  left: var(--gap-03);
   transform: translateY(-50%);
 }
 
@@ -41,16 +39,16 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-  background: none;
   border: none;
-  font-size: var(--fs-06);
+  background: none;
   color: var(--color-text-dark);
+  font-size: var(--fs-06);
   cursor: pointer;
 }
 
 .menuBtn:active,
 .optionBtn:active {
-  opacity: 0.6;
+  opacity: var(--opacity-high);
 }
 
 .menuBtn {
@@ -64,15 +62,15 @@
   justify-content: center;
   width: 24px;
   height: 24px;
-  font-size: var(--fs-06);
-  background: var(--color-bg-light);
   border-radius: 999px;
+  background-color: var(--color-bg-light);
   color: var(--color-text-dark);
+  font-size: var(--fs-06);
 }
 
 .menuBtn.active span {
+  background-color: var(--color-primary);
   color: var(--color-text-white);
-  background: var(--color-primary);
 }
 
 .optionBtn span {
@@ -88,8 +86,8 @@
 
 .backButton {
   position: relative;
-  background: transparent;
   border: none;
+  background: transparent;
   outline: none;
   cursor: pointer;
 }
@@ -103,5 +101,4 @@
   border-top: none;
   border-right: none;
   transform: rotate(45deg);
-  cursor: pointer;
 }

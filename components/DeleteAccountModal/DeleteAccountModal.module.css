@@ -2,14 +2,14 @@
   position: absolute;
   top: 0;
   left: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 2000;
   padding: 20px;
+  background-color: rgba(0, 0, 0, 0.5);
   animation: fadeIn 0.18s ease-out;
 }
 
@@ -17,14 +17,13 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 400px;
-  background-color: var(--color-white);
-  border-radius: 16px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
-    0 8px 10px -6px rgba(0, 0, 0, 0.08);
+  max-width: var(--contentWidth);
   padding: 28px 28px 24px;
-  animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid var(--color-border-light);
+  border-radius: 16px;
+  background-color: var(--color-white);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+  animation: modalSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .iconBadge {
@@ -34,16 +33,16 @@
   width: 48px;
   height: 48px;
   margin: 0 auto 16px;
+  border: 1px solid var(--color-error-border);
   border-radius: 50%;
-  background-color: #fef2f2;
-  color: #dc2626;
-  border: 1px solid #fee2e2;
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
 }
 
 .content h2 {
   margin: 0 0 8px;
   color: var(--color-text-dark);
-  font-size: 18px;
+  font-size: var(--fs-12);
   font-weight: 700;
   letter-spacing: -0.01em;
   text-align: center;
@@ -51,9 +50,9 @@
 
 .description {
   margin: 0 0 20px;
-  color: #64748b;
-  font-size: 13.5px;
-  line-height: 1.6;
+  color: var(--color-text-gray);
+  font-size: var(--fs-09);
+  line-height: var(--lh-160);
   text-align: center;
 }
 
@@ -66,32 +65,31 @@
 }
 
 .label {
-  font-size: 13px;
   color: var(--color-text-dark);
+  font-size: var(--fs-08);
   font-weight: 600;
 }
 
 .input {
   width: 100%;
   padding: 11px 14px;
-  font-size: 14px;
-  color: var(--color-text-dark);
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
+  background-color: var(--color-bg-light);
+  color: var(--color-text-dark);
+  font-size: var(--fs-09);
   outline: none;
-  box-sizing: border-box;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .input::placeholder {
-  color: #94a3b8;
+  color: var(--color-text-muted);
 }
 
 .input:focus {
+  border-color: var(--color-error);
   background-color: var(--color-white);
-  border-color: #ef4444;
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.12);
 }
 
 .errorMessage {
@@ -99,31 +97,31 @@
   align-items: center;
   gap: 6px;
   margin: 12px 0 0;
-  padding: 10px 12px;
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
+  padding: var(--gap-02) 12px;
+  border: 1px solid var(--color-error-border);
   border-radius: 8px;
-  color: #dc2626;
-  font-size: 13px;
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+  font-size: var(--fs-08);
+  line-height: var(--lh-140);
   text-align: left;
-  line-height: 1.4;
 }
 
 .buttonWrapper {
   display: flex;
-  gap: 10px;
+  gap: var(--gap-02);
   margin-top: 24px;
 }
 
 .buttonWrapper button {
   flex: 1;
   padding: 11px 16px;
-  font-size: 14px;
+  border-radius: 10px;
+  font-size: var(--fs-09);
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  border-radius: 10px;
-  transition: all 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .buttonWrapper button:active:not(:disabled) {
@@ -131,32 +129,32 @@
 }
 
 .buttonWrapper button:disabled {
-  opacity: 0.6;
+  opacity: var(--opacity-high);
   cursor: not-allowed;
 }
 
 .buttonWrapper button.buttonCancel {
-  background: var(--color-white);
-  color: #475569;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--color-text-gray);
 }
 
 .buttonWrapper button.buttonCancel:hover:not(:disabled) {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-  color: #1e293b;
+  border-color: var(--color-text-muted);
+  background-color: var(--color-bg-light);
+  color: var(--color-text-dark);
 }
 
 .buttonWrapper button.buttonYes {
-  background: #ef4444;
-  color: #ffffff;
   border: 1px solid transparent;
-  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.25);
+  background-color: var(--color-error);
+  box-shadow: 0 2px 6px rgba(229, 62, 62, 0.25);
+  color: var(--color-text-white);
 }
 
 .buttonWrapper button.buttonYes:hover:not(:disabled) {
-  background: #dc2626;
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+  opacity: 0.9;
+  box-shadow: 0 4px 12px rgba(229, 62, 62, 0.35);
 }
 
 @keyframes fadeIn {
@@ -168,7 +166,7 @@
   }
 }
 
-@keyframes slideUp {
+@keyframes modalSlideUp {
   from {
     opacity: 0;
     transform: translateY(10px) scale(0.98);
@@ -178,3 +176,5 @@
     transform: translateY(0) scale(1);
   }
 }
+
+

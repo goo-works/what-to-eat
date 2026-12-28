@@ -1,11 +1,11 @@
 .sectionTitle {
-  font-size: var(--fs-09);
-  font-weight: 800;
-  color: var(--color-text-dark);
-  margin-bottom: 14px;
   display: flex;
   align-items: center;
   gap: var(--gap-01);
+  margin-bottom: 14px;
+  color: var(--color-text-dark);
+  font-size: var(--fs-09);
+  font-weight: 800;
 }
 
 .sectionTitle::before {

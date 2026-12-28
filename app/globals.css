@@ -1,14 +1,19 @@
-/* ==========================================================================
-   1. リセット・ベーススタイル
-   ========================================================================== */
 html {
   line-height: 1.15;
   -webkit-text-size-adjust: 100%;
 }
 
+html,
 body {
+  height: 100dvh;
   margin: 0;
-  background: #f3f3f3;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+body {
+  background-color: #f3f3f3;
 }
 
 main {
@@ -16,8 +21,8 @@ main {
 }
 
 h1 {
-  font-size: 2em;
   margin: 0.67em 0;
+  font-size: 2em;
 }
 
 hr {
@@ -26,7 +31,10 @@ hr {
   overflow: visible;
 }
 
-pre, code, kbd, samp {
+pre,
+code,
+kbd,
+samp {
   font-family: monospace, monospace;
   font-size: 1em;
 }
@@ -40,7 +48,8 @@ abbr[title] {
   text-decoration: underline dotted;
 }
 
-b, strong {
+b,
+strong {
   font-weight: bolder;
 }
 
@@ -48,10 +57,11 @@ small {
   font-size: 80%;
 }
 
-sub, sup {
+sub,
+sup {
+  position: relative;
   font-size: 75%;
   line-height: 0;
-  position: relative;
   vertical-align: baseline;
 }
 
@@ -71,22 +81,31 @@ img {
   -webkit-user-select: none;
 }
 
-button, input, optgroup, select, textarea {
+button,
+input,
+optgroup,
+select,
+textarea {
+  margin: 0;
   font-family: inherit;
   font-size: 100%;
   line-height: 1.15;
-  margin: 0;
 }
 
-button, input {
+button,
+input {
   overflow: visible;
 }
 
-button, select {
+button,
+select {
   text-transform: none;
 }
 
-button, [type="button"], [type="reset"], [type="submit"] {
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
   -webkit-appearance: button;
 }
 
@@ -94,8 +113,8 @@ button::-moz-focus-inner,
 [type="button"]::-moz-focus-inner,
 [type="reset"]::-moz-focus-inner,
 [type="submit"]::-moz-focus-inner {
-  border-style: none;
   padding: 0;
+  border-style: none;
 }
 
 button:-moz-focusring,
@@ -111,10 +130,10 @@ fieldset {
 
 legend {
   box-sizing: border-box;
-  color: inherit;
   display: table;
   max-width: 100%;
   padding: 0;
+  color: inherit;
   white-space: normal;
 }
 
@@ -126,7 +145,8 @@ textarea {
   overflow: auto;
 }
 
-[type="checkbox"], [type="radio"] {
+[type="checkbox"],
+[type="radio"] {
   box-sizing: border-box;
   padding: 0;
 }
@@ -137,8 +157,8 @@ textarea {
 }
 
 [type="search"] {
-  -webkit-appearance: textfield;
   outline-offset: -2px;
+  -webkit-appearance: textfield;
 }
 
 [type="search"]::-webkit-search-decoration {
@@ -146,8 +166,8 @@ textarea {
 }
 
 ::-webkit-file-upload-button {
-  -webkit-appearance: button;
   font: inherit;
+  -webkit-appearance: button;
 }
 
 details {
@@ -158,7 +178,8 @@ summary {
   display: list-item;
 }
 
-template, [hidden] {
+template,
+[hidden] {
   display: none;
 }
 
@@ -179,13 +200,25 @@ body select {
   user-select: none;
 }
 
-/* ==========================================================================
-   2. CSS変数（デザインシステム）
-   ========================================================================== */
+input,
+textarea,
+select,
+button {
+  touch-action: manipulation;
+}
+
+@media (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
 :root {
-  /* カラー */
   --color-primary: #FF7632;
   --color-primary-hover: #E8682B;
+  --color-primary-tint: #fff5ee;
   --color-white: #fff;
   --color-green: #6fb12e;
   --color-blue: #008CFF;
@@ -200,22 +233,29 @@ body select {
   --color-text-gray: #999;
   --color-text-muted: #ccc;
 
-  /* 透明度・トランジション */
+  --color-border: #e0e0e0;
+  --color-border-light: #f0f0f0;
+
+  --color-disabled-bg: #e0e0e0;
+  --color-disabled-text: #a0a0a0;
+  --color-active-bg: #f1f3f4;
+
+  --color-error: #e53e3e;
+  --color-error-bg: #fff5f5;
+  --color-error-border: #feb2b2;
+  --color-success-bg: #f4faee;
+  --color-success-border: #c3e6a0;
+
   --opacity-high: 0.7;
   --opacity-mid: 0.4;
   --opacity-low: 0.2;
   --opacity-dot: 0.3;
 
-  --transition-wave-before: all 0.9s;
-  --transition-wave-after: all 1s;
-
-  /* レイアウト・余白 */
   --contentWidth: 400px;
   --gap-01: 5px;
   --gap-02: 10px;
   --gap-03: 15px;
 
-  /* フォント・タイポグラフィ */
   --font-smoothing: antialiased;
   --font-feature-palt: "palt";
 
@@ -241,10 +281,6 @@ body select {
   --fs-38: 3.8rem;
   --fs-40: 4.0rem;
 
-  --fs-btn-small: var(--fs-04);
-  --fs-btn-num: var(--fs-06);
-  --fs-tab: 0.8125rem;
-
   --lh-100: 100%;
   --lh-120: 120%;
   --lh-140: 140%;
@@ -266,55 +302,30 @@ body select {
   --ls-20: 0.20em;
 }
 
-html, body {
-  overflow: hidden;     
-  overscroll-behavior: none; 
-  touch-action: none;   
-  height: 100dvh;   
-}
-
-input,
-textarea,
-select,
-button {
-  touch-action: manipulation;
-}
-
-@media (max-width: 768px) {
-  input,
-  textarea,
-  select {
-    font-size: 16px;
-  }
-}
-
-/* ==========================================================================
-   3. 全体レイアウト
-   ========================================================================== */
 .container {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: var(--contentWidth);
   height: calc(100vh - 60px);
   margin: 30px auto;
   overflow: hidden;
-  border: 1px solid #ddd;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
-  display: flex;
-  flex-direction: column;
-  background-color: #f7f7f9;
+  background-color: var(--color-bg-light);
 }
 
 .inner {
-  padding: 0;
   display: flex;
   flex-direction: column;
   height: 100%;
+  padding: 0;
 }
 
 .mainContent {
-  height: 100vh;
-  padding: 15px;
   z-index: 1000;
+  height: 100vh;
+  padding: var(--gap-03);
 }
 
 .outer {
@@ -325,51 +336,47 @@ button {
 @media screen and (max-width: 767px) {
   .container {
     width: 100vw;
-    height: 100vh;
     height: 100dvh;
-    border-radius: 0;
     margin: 0;
     border: none;
+    border-radius: 0;
   }
 }
 
-/* ==========================================================================
-   4. ボタン・波紋アニメーション
-   ========================================================================== */
 .button {
   position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 164px;
   height: 48px;
   margin: 0 auto;
-  background: var(--color-primary, #FF7632);
-  color: var(--color-white, #fff);
-  font-weight: 500;
   border: none;
-  outline: none;
   border-radius: 999px;
+  background-color: var(--color-primary);
   box-shadow: 0 5px 10px hsla(20, 100%, 60%, 0.3);
+  color: var(--color-text-white);
+  font-weight: 500;
+  outline: none;
   cursor: pointer;
   user-select: none;
-  z-index: 2;
-  transition: background 0.3s;
+  transition: background-color 0.3s ease;
 }
 
 .button:hover {
-  background: var(--color-primary-hover, #E8682B);
+  background-color: var(--color-primary-hover);
 }
 
 .button::before,
 .button::after,
 .bg::before,
 .bg::after {
-  position: absolute;
   content: "";
+  position: absolute;
+  left: 50%;
   width: 0;
   height: 0;
-  left: 50%;
   border-radius: 999px;
 }
 
@@ -382,8 +389,8 @@ button {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%);
   z-index: 9990;
+  transform: translate(-50%);
 }
 
 .bg::before,
@@ -393,17 +400,17 @@ button {
 
 .button::before,
 .bg::before {
-  background: var(--color-white, #fff);
-  transform: translateX(-50%) scale(0);
-  transition: all 0.9s;
+  background-color: var(--color-white);
   opacity: 0;
+  transform: translateX(-50%) scale(0);
+  transition: all 0.9s ease;
 }
 
 .button::after,
 .bg::after {
-  background: var(--color-primary, #FF7632);
+  background-color: var(--color-primary);
   transform: translateX(-50%) scale(0);
-  transition: all 1s;
+  transition: all 1s ease;
 }
 
 .button.isStart::before,
@@ -412,7 +419,6 @@ button {
   height: 900px;
   opacity: 1;
   transform: translateX(-70%) scale(2);
-  transition: all 0.9s;
 }
 
 .button.isStart::after,
@@ -420,39 +426,35 @@ button {
   width: 900px;
   height: 900px;
   transform: translateX(-40%) scale(2);
-  transition: all 1s;
 }
 
-/* ==========================================================================
-   5. スワイプカード・例外表示・ヒント
-   ========================================================================== */
 .swipe-card {
   position: absolute;
+  display: flex;
+  flex-direction: column;
   width: 300px;
   height: 340px;
   margin: 0 auto;
-  aspect-ratio: 200 / 240;
-  background-color: var(--color-white);
-  border-radius: 10px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  aspect-ratio: 200 / 240;
+  border-radius: 10px;
+  background-color: var(--color-white);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
   touch-action: none;
   cursor: grab;
-  transition: transform 0.3s ease, z-index 0.3s ease;
   transform: rotate(1deg);
+  transition: transform 0.3s ease, z-index 0.3s ease;
 }
 
 .swipe-card::after {
   content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
   display: inline-block;
   width: 100%;
   height: 100%;
   background: transparent;
-  position: absolute;
-  top: 0;
-  left: 0;
 }
 
 .swipe-card:active {
@@ -475,76 +477,26 @@ button {
 }
 
 .backItem .swipe-card:nth-of-type(1) {
-  transform: translate(0, 0) scale(1) rotate(-5deg);
   z-index: 10;
+  transform: translate(0, 0) scale(1) rotate(-5deg);
 }
 
 .backItem .swipe-card:nth-of-type(2) {
-  transform: translate(0, 12px) scale(0.95) rotate(5deg);
   z-index: 9;
+  transform: translate(0, 12px) scale(0.95) rotate(5deg);
 }
 
 .backItem .swipe-card:nth-of-type(3) {
-  transform: translate(0, 24px) scale(0.90) rotate(-15deg);
   z-index: 8;
+  transform: translate(0, 24px) scale(0.90) rotate(-15deg);
 }
 
 .backItem .swipe-card:nth-of-type(n+4) {
-  transform: translate(0, 36px) scale(0.85);
   z-index: 7;
   opacity: 0;
+  transform: translate(0, 36px) scale(0.85);
 }
 
-.exception {
-  width: 100%;
-  height: 100%;
-  margin: 0 auto;
-  aspect-ratio: 200 / 240;
-  padding: 40px 20px;
-  border-radius: 10px;
-  background-color: #dadada;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.exception h2 {
-  font-size: var(--fs-08);
-  line-height: var(--lh-160);
-  color: var(--color-text-gray);
-  text-align: center;
-  margin: 0;
-}
-
-.exceptionImg {
-  width: 80px;
-  height: auto;
-  margin-top: 32px;
-  display: flex;
-  justify-content: center;
-}
-
-.exceptionImg img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.hint {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  background: rgba(245, 232, 195, 0.751);
-  padding: 6px 10px;
-  font-size: var(--fs-06);
-  border-radius: 4px;
-}
-
-/* ==========================================================================
-   6. キーフレームアニメーション
-   ========================================================================== */
 .animatedContent {
   animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -557,17 +509,5 @@ button {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes float {
-  0% {
-    transform: translateY(0px) rotate(10deg);
-  }
-  50% {
-    transform: translateY(-6px) rotate(13deg);
-  }
-  100% {
-    transform: translateY(0px) rotate(10deg);
   }
 }

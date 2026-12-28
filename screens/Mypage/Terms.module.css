@@ -1,13 +1,13 @@
 .root {
-  background: var(--color-white);
   height: 100%;
+  background-color: var(--color-white);
 }
 
 .content {
-  background: var(--color-white);
-  border-radius: 10px;
   padding: 20px;
   border: 1px solid var(--color-tab-bg);
+  border-radius: 10px;
+  background-color: var(--color-white);
 }
 
 .scrollContent {
@@ -45,24 +45,24 @@
 }
 
 .policySection p + p {
-  margin-top: 10px;
-}
-
-.policySection:not(:first-of-type) {
-  margin-top: 0;
-  padding: 20px 0;
-  border-top: 1px solid #eee;
-  border-radius: 0;
-  box-shadow: none;
+  margin-top: var(--gap-02);
 }
 
 .policySection:first-of-type {
   padding-bottom: 20px;
 }
 
+.policySection:not(:first-of-type) {
+  margin-top: 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--color-tab-bg);
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .policySection ul {
+  margin: var(--gap-02) 0 0;
   padding-left: 18px;
-  margin: 10px 0 0;
 }
 
 .policySection li {
@@ -74,12 +74,12 @@
 }
 
 .policySection li::marker {
-  color: #ff7632;
+  color: var(--color-primary);
 }
 
 .footerText {
   margin: 24px 0 0;
-  color: #888;
-  font-size: 12px;
+  color: var(--color-text-gray);
+  font-size: var(--fs-07);
   text-align: right;
 }

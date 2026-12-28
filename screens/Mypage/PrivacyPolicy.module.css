@@ -1,12 +1,12 @@
 .root {
-  background: var(--color-white);
+  background-color: var(--color-white);
 }
 
 .content {
-  background: var(--color-white);
-  border-radius: 10px;
   padding: 20px;
   border: 1px solid var(--color-tab-bg);
+  border-radius: 10px;
+  background-color: var(--color-white);
 }
 
 .scrollContent {
@@ -17,17 +17,17 @@
 
 .intro {
   margin: 0 0 18px;
-  color: #666;
-  font-size: 12px;
-  line-height: 1.9;
+  color: var(--color-text-gray);
+  font-size: var(--fs-07);
+  line-height: var(--lh-180);
 }
 
 .policySection {
-  padding: 20px;
   margin-bottom: 12px;
-  background: #fff;
-  border: 1px solid #f0ece7;
+  padding: 20px;
+  border: 1px solid var(--color-border-light);
   border-radius: 10px;
+  background-color: var(--color-white);
   box-shadow: 0 3px 14px rgba(0, 0, 0, 0.04);
 }
 
@@ -36,8 +36,8 @@
   align-items: center;
   gap: 6px;
   margin: 0 0 14px;
-  color: #333;
-  font-size: 15px;
+  color: var(--color-text-dark);
+  font-size: var(--fs-09);
   font-weight: 700;
 }
 
@@ -47,9 +47,9 @@
 
 .description {
   margin: 0;
-  color: #666;
-  font-size: 12px;
-  line-height: 1.9;
+  color: var(--color-text-gray);
+  font-size: var(--fs-07);
+  line-height: var(--lh-180);
 }
 
 .dataList {
@@ -61,7 +61,7 @@
   align-items: center;
   gap: 12px;
   padding: 12px 0;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--color-tab-bg);
 }
 
 .dataItem:first-child {
@@ -80,9 +80,9 @@
   justify-content: center;
   width: 48px;
   height: 48px;
-  color: #ff7632;
-  background: #fff0e6;
   border-radius: 50%;
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary);
 }
 
 .icon svg {
@@ -92,30 +92,30 @@
 
 .dataItem h3 {
   margin: 0 0 3px;
-  color: #333;
-  font-size: 13px;
+  color: var(--color-text-dark);
+  font-size: var(--fs-08);
   font-weight: 700;
 }
 
 .dataItem p {
   margin: 0;
-  color: #888;
-  font-size: 10px;
-  line-height: 1.6;
+  color: var(--color-text-gray);
+  font-size: var(--fs-06);
+  line-height: var(--lh-160);
 }
 
 .policySection ul {
-  padding-left: 18px;
   margin: 12px 0 0;
+  padding-left: 18px;
 }
 
 .policySection li {
   margin-bottom: 7px;
-  color: #666;
-  font-size: 12px;
-  line-height: 1.7;
+  color: var(--color-text-gray);
+  font-size: var(--fs-07);
+  line-height: var(--lh-180);
 }
 
 .policySection li::marker {
-  color: #ff7632;
+  color: var(--color-primary);
 }

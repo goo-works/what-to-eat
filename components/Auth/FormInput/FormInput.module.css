@@ -1,40 +1,40 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 5px; 
+  gap: var(--gap-01);
   margin-top: 16px;
   text-align: left;
 }
 
 input.input[type="email"],
-input.input[type="password"] { 
+input.input[type="password"] {
   width: 100%;
-  background-color: #f8f8f8;
-  border: 1px solid #e0e0e0;
-  border-radius: 5px; 
   padding: 12px 14px;
-  font-size: 16px;
-  color: #333333;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background-color: var(--color-input-bg);
+  color: var(--color-text-dark);
+  font-size: var(--fs-10);
   outline: none;
-  transition: border-color 0.2s, background-color 0.2s;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* 入力欄がクリック（フォーカス）されたとき */
 input.input[type="email"]:focus,
 input.input[type="password"]:focus {
-  border-color: #ff6b00; 
-  background-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
+  border-color: var(--color-primary);
+  background-color: var(--color-white);
+  box-shadow: 0 0 0 3px hsla(20, 100%, 60%, 0.15);
 }
 
 input.input::placeholder {
-  color: #aaaaaa;
-  font-size: 13px;
+  color: var(--color-text-placeholder);
+  font-size: var(--fs-08);
 }
 
 form p.error {
-  font-size: 11px;
-  color: #ff3b30; 
-  margin: 2px 0; 
   min-height: 1rem;
+  margin: 2px 0;
+  color: var(--color-error);
+  font-size: var(--fs-07);
+  text-align: left;
 }

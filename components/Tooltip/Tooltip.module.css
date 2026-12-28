@@ -3,13 +3,13 @@
 }
 
 .tooltip {
-  background-color: color-mix(in srgb, var(--color-gray) 50%, transparent);
-  color: var(--color-white);
-  padding: 6px 10px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: bold;
-  white-space: nowrap;
   z-index: 1000;
+  padding: 6px var(--gap-02);
+  border-radius: 6px;
+  background-color: color-mix(in srgb, var(--color-gray) 50%, transparent);
+  color: var(--color-text-white);
+  font-size: var(--fs-07);
+  font-weight: 700;
+  white-space: nowrap;
   pointer-events: none;
 }
